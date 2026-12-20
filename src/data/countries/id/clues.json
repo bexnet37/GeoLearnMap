@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "id-north-sumba-savanna",
+    "countryIso": "id",
+    "title": "Nord-Sumba Savannenlandschaft",
+    "subtitle": "Offene Grashügel, Kalkstein-Rücken & kaum Bäume",
+    "category": "vegetation",
+    "importance": "must-know",
+    "minZoom": 6,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [119.38, -9.55],
+          [119.82, -9.36],
+          [120.36, -9.52],
+          [120.72, -9.84],
+          [120.52, -10.02],
+          [120.06, -9.88],
+          [119.62, -9.76],
+          [119.38, -9.55]
+        ]
+      ]
+    },
+    "focusPoint": [120.12, -9.66],
+    "focusZoom": 8.4,
+    "regionLabel": "Nord- & Ost-Sumba (NTT)",
+    "islandGroup": "Bali & Nusa Tenggara",
+    "provinceIds": ["ID-NT"],
+    "summary": "Der trockene Norden und Osten von Sumba (insb. Sumba Timur rund um Waingapu) prägt eine markante, fast baumlose Gras- und Hügelsavanne mit sanft geschwungenen Kalksteinrücken — einzigartig im sonst tropisch-grünen Indonesien.",
+    "proTips": [
+      "Trockenes gelb-braunes Gras auf weiten, welligen Hügeln mit sehr wenigen Bäumen = sofort an Nord-/Ost-Sumba denken.",
+      "Freilaufende Pferde (Sandelholz-Ponys) und vereinzelte Lontar-/Palmyrapalmen entlang der Küstenstraße.",
+      "Kennzeichen-Präfix auf Sumba ist `ED`, Straßen sind oft schmal, hellgrau und ruhig."
+    ],
+    "exceptions": "Auch Teile von Nord-Sumbawa, Ost-Flores und West-Timor können trocken wirken, haben dort aber meist steilere Vulkanhänge oder dichtere Strauchvegetation.",
+    "tags": ["savanne", "sumba", "ntt", "grashügel", "waingapu", "trocken", "ed"],
+    "images": [
+      {
+        "url": "/images/indonesia/north-sumba-savanna.jpg",
+        "caption": "Typische offene Grashügel-Savanne in Sumba Timur nahe Waingapu",
+        "fallbackVariant": "savanna"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-9.6836,120.1458",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-oil-palm-sumatra-kalimantan",
+    "countryIso": "id",
+    "title": "Ölpalmen-Plantagen-Gürtel",
+    "subtitle": "Endlose Monokulturen im Tiefland von Sumatra & Kalimantan",
+    "category": "vegetation",
+    "importance": "must-know",
+    "minZoom": 5,
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [98.6, 3.6],
+            [101.8, 1.8],
+            [104.2, -1.6],
+            [105.4, -4.3],
+            [103.6, -4.4],
+            [101.6, -1.5],
+            [99.6, 1.2],
+            [98.6, 3.6]
+          ]
+        ],
+        [
+          [
+            [109.1, 1.4],
+            [114.6, 1.2],
+            [117.6, 0.8],
+            [116.5, -2.8],
+            [111.5, -3.2],
+            [109.2, -1.3],
+            [109.1, 1.4]
+          ]
+        ]
+      ]
+    },
+    "focusPoint": [101.55, 0.45],
+    "focusZoom": 6.2,
+    "regionLabel": "Ost-Sumatra (Riau/Jambi/Sumsel) & Kalimantan",
+    "islandGroup": "Sumatra",
+    "provinceIds": ["ID-RI", "ID-JA", "ID-SS", "ID-SU", "ID-KB", "ID-KT", "ID-KS", "ID-KI"],
+    "summary": "Massive, geometrisch angeordnete Ölpalmenplantagen dominieren das flache bis sanft hügelige Tiefland von Ost-Sumatra (v. a. Riau, Jambi, Sumatera Utara) sowie weite Teile Kalimantans.",
+    "proTips": [
+      "Flaches Terrain + endlos lange, gerade Asphalt- oder rote Sandstraßen + Ölpalmen = extrem starker Indikator für Riau/Jambi/Sumatera Selatan oder Kalimantan.",
+      "Auf Java und Bali sind großflächige Ölpalmenplantagen extrem selten (dort dominieren Reis & Gemüse).",
+      "Kombiniere Ölpalmen mit roter Erde (Kalimantan/Riau) oder Stelzenhäusern (Kalimantan/Süd-Sumatra) zur Insel-Trennung."
+    ],
+    "exceptions": "Einzelne Ölpalmen gibt es auch in West-Sulawesi (Mamuju) und West-Java (Banten), aber kaum als endlose Tiefland-Monokultur.",
+    "tags": ["ölpalmen", "plantage", "riau", "jambi", "sumatra", "kalimantan", "tiefland"],
+    "images": [
+      {
+        "url": "/images/indonesia/oil-palm-sumatra.jpg",
+        "caption": "Typische Ölpalmen-Monokultur entlang der Trans-Sumatra-Achse in Riau",
+        "fallbackVariant": "oil-palm"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=0.4912,101.4478",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-red-soil-kalimantan-sumatra",
+    "countryIso": "id",
+    "title": "Rote Laterit-Erde (Boden-Meta)",
+    "subtitle": "Kräftig rötlich-orange Straßenränder & Böschungen",
+    "category": "vegetation",
+    "importance": "pro",
+    "minZoom": 5.5,
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [109.3, 0.9],
+            [113.8, 0.3],
+            [116.8, -0.8],
+            [115.6, -2.9],
+            [110.8, -2.9],
+            [109.3, -0.7],
+            [109.3, 0.9]
+          ]
+        ],
+        [
+          [
+            [101.2, 1.3],
+            [104.7, -1.9],
+            [105.5, -5.2],
+            [103.5, -5.0],
+            [101.1, -1.2],
+            [101.2, 1.3]
+          ]
+        ]
+      ]
+    },
+    "focusPoint": [113.2, -1.4],
+    "focusZoom": 6.4,
+    "regionLabel": "Kalimantan & Süd-/Ost-Sumatra (Riau–Lampung)",
+    "islandGroup": "Kalimantan",
+    "provinceIds": ["ID-KB", "ID-KT", "ID-KI", "ID-RI", "ID-JA", "ID-SS", "ID-LA"],
+    "summary": "Intensive, rötlich-orange Laterit-Erde an Böschungen, unbefestigten Seitenstreifen und Baustellen ist typisch für das tropische Tiefland von Kalimantan (v. a. Kalbar, Kalteng, Kaltim) sowie Riau, Jambi und Lampung.",
+    "proTips": [
+      "Rote Erde + breite, dünn besiedelte Straßen + Holz-/Wellblechhäuser = sehr oft Kalimantan.",
+      "Rote Erde + sanfte Hügel + Kautschuk/Ölpalmen + dichtere Dörfer = häufig Jambi, Sumatera Selatan oder Lampung.",
+      "Auf Java ist der vulkanische Boden dagegen meist deutlich dunkler (graubraun bis schwarzbraun)."
+    ],
+    "exceptions": "Auch in Teilen von West-Java (südlich von Bogor/Banten) und auf Bangka-Belitung tritt lokal rote Erde auf.",
+    "tags": ["rote erde", "laterit", "boden", "kalimantan", "sumatra", "lampung", "riau"],
+    "images": [
+      {
+        "url": "/images/indonesia/red-soil-kalimantan.jpg",
+        "caption": "Kräftig roter Lateritboden am Straßenrand in Kalimantan Tengah",
+        "fallbackVariant": "red-soil"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-1.9234,113.8712",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-rice-terraces-java-bali",
+    "countryIso": "id",
+    "title": "Reisterrassen & fruchtbare Vulkan-Täler",
+    "subtitle": "Sattgrüne Sawah-Terrassen in dicht besiedeltem Hügelland",
+    "category": "vegetation",
+    "importance": "must-know",
+    "minZoom": 6,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [106.5, -6.7],
+          [110.9, -6.9],
+          [115.6, -8.2],
+          [115.5, -8.7],
+          [110.7, -8.0],
+          [106.7, -7.4],
+          [106.5, -6.7]
+        ]
+      ]
+    },
+    "focusPoint": [115.278, -8.433],
+    "focusZoom": 8.0,
+    "regionLabel": "Zentral-/West-Java & Zentral-Bali",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JB", "ID-JT", "ID-YO", "ID-JI", "ID-BA"],
+    "summary": "Kunstvoll angelegte, sattgrüne Reisterrassen (Sawah) an Vulkanhängen, durchzogen von schmalen Asphaltstraßen und eng aneinandergereihten Dörfern, sind das Markenzeichen von Java und Bali.",
+    "proTips": [
+      "Auf Bali erkennst du Reisterrassen (z. B. Tegallalang, Jatiluwih) zusätzlich an kleinen Opfergaben-Schreinen (Sanggah) direkt im Feld.",
+      "In West- und Zentral-Java (Priangan, Dieng, Magelang) rahmen oft rote Ziegeldächer und große Vulkankegel die Reisfelder ein.",
+      "Süd-Sulawesi und Nord-Sumatra haben ebenfalls Reisfelder, aber meist mit Wellblechdächern statt roter Tondächer."
+    ],
+    "exceptions": "Auch Lombok und West-Sumatra besitzen ausgeprägte Reisterrassen in den Tälern.",
+    "tags": ["reisterrassen", "sawah", "java", "bali", "landschaft", "landwirtschaft"],
+    "images": [
+      {
+        "url": "/images/indonesia/rice-terraces-bali-java.jpg",
+        "caption": "Grüne Reisterrassen mit Palmen in Zentral-Bali / Java",
+        "fallbackVariant": "rice-terraces"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-8.4312,115.2793",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-volcano-arc-java-lombok",
+    "countryIso": "id",
+    "title": "Vulkan-Silhouetten (Java, Bali & Lombok)",
+    "subtitle": "Steile Stratovulkane als markante Horizont-Landmarken",
+    "category": "vegetation",
+    "importance": "pro",
+    "minZoom": 6,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [107.2, -7.0],
+          [111.5, -7.2],
+          [116.6, -8.2],
+          [116.5, -8.8],
+          [111.3, -8.2],
+          [107.3, -7.6],
+          [107.2, -7.0]
+        ]
+      ]
+    },
+    "focusPoint": [110.445, -7.54],
+    "focusZoom": 7.5,
+    "regionLabel": "Sunda-Bogen (Merapi, Semeru, Agung, Rinjani)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JB", "ID-JT", "ID-YO", "ID-JI", "ID-BA", "ID-NB"],
+    "summary": "Entlang des Sunda-Bogens ragen gewaltige, symmetrische Stratovulkane (Merapi, Sumbing, Sindoro, Semeru, Bromo, Agung, Rinjani) direkt über dicht besiedelten Ebenen auf — ideal zum Line-Up mit dem Kompass.",
+    "proTips": [
+      "Nutze den 3D-Terrain-Toggle in GeoMeta Atlas, um die Vulkankegel rund um Yogyakarta (Merapi), Malang (Semeru/Arjuno) und Lombok (Rinjani) einzuprägen.",
+      "Ein massiver, isolierter Vulkankegel im Norden von flachem Ackerland + rote Tondächer = oft Yogyakarta/Klaten (Merapi) oder Ost-Java.",
+      "Kombiniere Vulkan-Peilung mit dem Kompass für 5k-Pinpoints in Zentral- & Ost-Java."
+    ],
+    "exceptions": "Auch auf Sumatra (Barisan-Gebirge, z. B. Kerinci, Sinabung, Marapi) und Nord-Sulawesi (Lokon, Klabat) gibt es markante Vulkane.",
+    "tags": ["vulkan", "merapi", "semeru", "rinjani", "agung", "java", "3d-terrain"],
+    "images": [
+      {
+        "url": "/images/indonesia/volcano-java.jpg",
+        "caption": "Freier Blick auf einen Stratovulkan über Reisfeldern in Zentral-Java",
+        "fallbackVariant": "volcano"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.6518,110.4192",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-nusa-tenggara-lontar",
+    "countryIso": "id",
+    "title": "Lontar-Palmen & Trockenbusch (NTT)",
+    "subtitle": "Hohe Fächerpalmen auf West-Timor, Rote & Ost-Flores",
+    "category": "vegetation",
+    "importance": "pro",
+    "minZoom": 6.5,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [122.4, -8.2],
+          [125.1, -8.8],
+          [124.8, -10.4],
+          [122.7, -10.9],
+          [122.1, -9.8],
+          [122.4, -8.2]
+        ]
+      ]
+    },
+    "focusPoint": [123.62, -10.17],
+    "focusZoom": 8.0,
+    "regionLabel": "West-Timor (Kupang), Rote & Savu (NTT)",
+    "islandGroup": "Bali & Nusa Tenggara",
+    "provinceIds": ["ID-NT"],
+    "summary": "Im äußersten Südosten Indonesiens (NTT) prägen kerzengerade Lontar-/Palmyrapalmen (Borassus flabellifer), helle Kalkböden, Trockenbusch und christliche Kirchen/Kreuze das Landschaftsbild.",
+    "proTips": [
+      "Trockene, felsige Hügel + schlanke Fächerpalmen + Kirchen/Kreuze am Straßenrand = sehr zuverlässig NTT (West-Timor, Flores oder Sumba).",
+      "Auf West-Timor dominieren Kennzeichen mit `DH`, auf Flores `EB`.",
+      "Häuser haben hier häufig einfache Wellblechdächer und helle verputzte Wände."
+    ],
+    "exceptions": "Lontarpalmen kommen vereinzelt auch auf Ost-Java (Tuban/Madura) vor, dort aber nicht in dieser trockenen Kalk-Hügellandschaft.",
+    "tags": ["lontar", "palmyra", "timor", "kupang", "flores", "ntt", "trocken"],
+    "images": [
+      {
+        "url": "/images/indonesia/nusa-tenggara-lontar.jpg",
+        "caption": "Lontarpalmen und trockene Kalkhügel nahe Kupang auf West-Timor",
+        "fallbackVariant": "savanna"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-10.1772,123.6070",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-java-red-clay-roofs",
+    "countryIso": "id",
+    "title": "Rote Tondächer (Java-Standard)",
+    "subtitle": "Allgegenwärtige Terrakotta-Ziegel als stärkster Java-Indikator",
+    "category": "architecture",
+    "importance": "must-know",
+    "minZoom": 5,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [105.4, -6.1],
+          [108.9, -6.4],
+          [114.5, -7.7],
+          [114.4, -8.7],
+          [110.2, -8.1],
+          [106.0, -7.2],
+          [105.4, -6.1]
+        ]
+      ]
+    },
+    "focusPoint": [109.95, -7.32],
+    "focusZoom": 6.5,
+    "regionLabel": "Gesamt-Java (inkl. Madura) & Teile von Bali/Lampung",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-BT", "ID-JK", "ID-JB", "ID-JT", "ID-YO", "ID-JI"],
+    "summary": "Fast jedes Wohnhaus auf Java besitzt ein klassisches rotes bis braun-oranges Tondach (Genteng). Auf Sumatra, Kalimantan, Sulawesi und NTT dominieren dagegen silberne oder bunte Wellblechdächer.",
+    "proTips": [
+      "90 %+ rote Tondächer in einer dicht bebauten Ortschaft = fast immer Java (oder Bali / südliches Lampung).",
+      "Wenn du fast ausschließlich silbernes, rotes oder blaues Wellblech siehst, schließe Java weitgehend aus und prüfe Sumatra/Sulawesi/Kalimantan.",
+      "Auf Java stehen Häuser fast nie auf Stelzen, sondern direkt auf dem Boden."
+    ],
+    "exceptions": "Lampung (Süd-Sumatra, starke javanische Transmigrasi), Bali und Teile von Lombok haben ebenfalls viele rote Tondächer.",
+    "tags": ["tondächer", "ziegeldach", "genteng", "java", "architektur", "must-know"],
+    "images": [
+      {
+        "url": "/images/indonesia/java-red-clay-roofs.jpg",
+        "caption": "Dichtes Meer aus roten Terrakotta-Tondächern in Zentral-Java",
+        "fallbackVariant": "clay-roof"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.5692,110.8245",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-minangkabau-roofs",
+    "countryIso": "id",
+    "title": "Minangkabau-Dächer (Rumah Gadang)",
+    "subtitle": "Markante, spitz nach oben geschwungene Büffelhorn-Dächer",
+    "category": "architecture",
+    "importance": "must-know",
+    "minZoom": 6.5,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [99.4, 0.3],
+          [101.2, -0.1],
+          [101.7, -1.6],
+          [100.7, -2.5],
+          [99.9, -1.2],
+          [99.4, 0.3]
+        ]
+      ]
+    },
+    "focusPoint": [100.38, -0.58],
+    "focusZoom": 8.0,
+    "regionLabel": "Sumatera Barat (Padang, Bukittinggi, Payakumbuh)",
+    "islandGroup": "Sumatra",
+    "provinceIds": ["ID-SB"],
+    "summary": "In West-Sumatra (Sumatera Barat) tragen nicht nur traditionelle Häuser (Rumah Gadang), sondern auch Schulen, Banken, Behörden und selbst Bushaltestellen die unverwechselbaren, spitz nach oben geschwungenen Gonjong-Dächer.",
+    "proTips": [
+      "Spitz zulaufende, metallglänzende „Büffelhorn“-Dachspitzen an öffentlichen Gebäuden oder Toren = nahezu 100 % Sumatera Barat.",
+      "Region liegt im bergigen Barisan-Hochland (grüne Vulkantäler, Reisterrassen, kühle Wolkenhänge).",
+      "Kennzeichen-Präfix ist `BA`, häufige Städte sind Padang, Bukittinggi, Solok und Payakumbuh."
+    ],
+    "exceptions": "Einzelne Padang-Restaurants („RM Padang“) in ganz Indonesien kopieren manchmal ein Mini-Minangkabau-Dach — achte darauf, ob auch Behörden/Schulen/Tore diesen Stil haben.",
+    "tags": ["minangkabau", "rumah gadang", "gonjong", "sumatera barat", "padang", "bukittinggi", "dach"],
+    "images": [
+      {
+        "url": "/images/indonesia/minangkabau-roofs.jpg",
+        "caption": "Charakteristisches geschwungenes Minangkabau-Dach in Sumatera Barat",
+        "fallbackVariant": "minangkabau"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-0.3056,100.3692",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-bali-architecture",
+    "countryIso": "id",
+    "title": "Balinesische Tempel, Mauern & Schreine",
+    "subtitle": "Candi-Bentar-Tore, Haustempel (Pura) & verzierte Steinmauern",
+    "category": "architecture",
+    "importance": "must-know",
+    "minZoom": 6.5,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [114.43, -8.06],
+          [115.71, -8.32],
+          [115.62, -8.85],
+          [114.62, -8.45],
+          [114.43, -8.06]
+        ]
+      ]
+    },
+    "focusPoint": [115.18, -8.42],
+    "focusZoom": 9.2,
+    "regionLabel": "Provinz Bali (gesamt)",
+    "islandGroup": "Bali & Nusa Tenggara",
+    "provinceIds": ["ID-BA"],
+    "summary": "Bali ist eine der am schnellsten erkennbaren Regionen der Welt: Fast jedes Grundstück hat eine verzierte Naturstein-/Backsteinmauer, gespaltene Tempeltore (Candi Bentar), kleine Hausschreine (Pelinggih) und oft balinesische Schrift auf Schildern.",
+    "proTips": [
+      "Grauer Vulkansandstein oder roter Backstein mit kunstvollen Reliefs, kleinen Statuen mit schwarz-weiß karierten Tüchern (Poleng) und Penjor-Bambusstangen = sofort Bali.",
+      "Kennzeichen auf Bali starten immer mit `DK`, und Straßenschilder tragen häufig geschwungene balinesische Schrift (Aksara Bali) über dem lateinischen Namen.",
+      "Viele Touristen-Schilder (Villa, Warung, Spa) im Süden (Badung, Gianyar), deutlich ruhiger im Norden (Buleleng) und Westen (Jembrana)."
+    ],
+    "exceptions": "Im Westen von Lombok (Mataram) und in einzelnen balinesischen Transmigrasi-Dörfern auf Sulawesi/Lampung gibt es kleine Hindu-Gemeinden mit ähnlichen Schreinen, aber ohne die flächendeckende Dichte und ohne `DK`-Kennzeichen.",
+    "tags": ["bali", "tempel", "candi bentar", "pura", "aksara bali", "dk", "architektur"],
+    "images": [
+      {
+        "url": "/images/indonesia/bali-architecture.jpg",
+        "caption": "Typisches balinesisches Hof-Tor, Haustempel und Steinornamente",
+        "fallbackVariant": "bali-temple"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-8.5069,115.2625",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-toraja-tongkonan",
+    "countryIso": "id",
+    "title": "Toraja-Häuser (Tongkonan)",
+    "subtitle": "Bootsförmige, extrem weit ausladende Satteldächer im Hochland",
+    "category": "architecture",
+    "importance": "must-know",
+    "minZoom": 7,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [119.55, -2.75],
+          [120.12, -2.75],
+          [120.15, -3.28],
+          [119.55, -3.28],
+          [119.55, -2.75]
+        ]
+      ]
+    },
+    "focusPoint": [119.88, -2.99],
+    "focusZoom": 9.5,
+    "regionLabel": "Tana Toraja & Toraja Utara (Süd-Sulawesi)",
+    "islandGroup": "Sulawesi",
+    "provinceIds": ["ID-SN"],
+    "summary": "Die Tongkonan-Häuser der Toraja im Hochland von Süd-Sulawesi besitzen dramatisch nach vorn und hinten auskragende, bootsförmige Dächer (oft mit dunklen Bambus- oder Wellblechschindeln) sowie kunstvolle rot-schwarz-gelbe Holzschnitzereien.",
+    "proTips": [
+      "Unterschied zu Minangkabau: Minangkabau-Dächer sind mehrere schmale, metallisch glänzende Spitzen; Toraja-Dächer sind ein gigantisches, geschwungenes „Bootsdach“ mit weit überhängendem Giebel.",
+      "Region ist bergig, kühl, stark christlich geprägt (Kirchen/Kreuze) und auf die Kabupatens `Tana Toraja` & `Toraja Utara` (Rantepao, Makale) konzentriert.",
+      "Selbst kleine Reisspeicher (Alang) und Tore am Straßenrand tragen die Tongkonan-Form."
+    ],
+    "exceptions": "Außerhalb von Tana Toraja und Toraja Utara (ggf. noch direkt angrenzend in Enrekang/Luwu) praktisch nicht anzutreffen.",
+    "tags": ["toraja", "tongkonan", "sulawesi selatan", "rantepao", "makale", "dach"],
+    "images": [
+      {
+        "url": "/images/indonesia/toraja-tongkonan.jpg",
+        "caption": "Bootsförmige Tongkonan-Dächer in Toraja Utara (Rantepao)",
+        "fallbackVariant": "toraja"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-2.9718,119.8975",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-stilt-houses-kalimantan-sumatra",
+    "countryIso": "id",
+    "title": "Stelzenhäuser aus Holz (Rumah Panggung)",
+    "subtitle": "Hochgesetzte Holzhäuser gegen Hochwasser in Kalimantan & Sumatra",
+    "category": "architecture",
+    "importance": "pro",
+    "minZoom": 5.5,
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [110.2, -0.8],
+            [116.4, -0.4],
+            [116.2, -3.5],
+            [111.0, -3.4],
+            [110.2, -0.8]
+          ]
+        ],
+        [
+          [
+            [102.5, -1.2],
+            [105.4, -1.8],
+            [105.2, -3.8],
+            [102.8, -3.5],
+            [102.5, -1.2]
+          ]
+        ]
+      ]
+    },
+    "focusPoint": [114.62, -3.15],
+    "focusZoom": 6.8,
+    "regionLabel": "Süd-/Zentral-Kalimantan & Fluss-Tiefland Süd-Sumatra",
+    "islandGroup": "Kalimantan",
+    "provinceIds": ["ID-KS", "ID-KT", "ID-KB", "ID-SS", "ID-JA"],
+    "summary": "In den Sumpf- und Flussgebieten Kalimantans (v. a. rund um Banjarmasin/Kalimantan Selatan und Palangka Raya) sowie entlang großer Flüsse in Süd-Sumatra und Jambi stehen Wohnhäuser auf Holzpfählen (Stelzen) mit dunklem Holz oder buntem Wellblech.",
+    "proTips": [
+      "Reihen von Holzhäusern auf kurzen bis hohen Pfählen entlang von Kanälen/Sümpfen + Wellblechdächer = starker Kalimantan-Selatan-/Tengah-Hinweis.",
+      "Achte auf das lokale Holz-Design in Banjarmasin (`Rumah Banjar`) mit steilem Giebel und geschnitzten Dachkanten.",
+      "Im Gegensatz zu Bugis-Stelzenhäusern auf Sulawesi stehen Kalimantan-Häuser oft direkt über feuchtem Sumpfland oder Wassergräben."
+    ],
+    "exceptions": "Auch Süd- und West-Sulawesi haben viele Stelzenhäuser (Bugis/Makassar), dort oft mit markantem dreieckigem Giebel-Überstand (`Timpa Laja`) und höherer offener Fläche darunter.",
+    "tags": ["stelzenhäuser", "rumah panggung", "banjarmasin", "kalimantan", "sumatra", "holz"],
+    "images": [
+      {
+        "url": "/images/indonesia/stilt-house-kalimantan.jpg",
+        "caption": "Typische Holz-Stelzenhäuser in den Flussgebieten von Kalimantan Selatan",
+        "fallbackVariant": "stilt-house"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-3.3186,114.5944",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-bugis-sulawesi-houses",
+    "countryIso": "id",
+    "title": "Bugis- & Makassar-Stelzenhäuser",
+    "subtitle": "Hohe Pfahlbauten mit gestuften Dreiecksgiebeln auf Süd-Sulawesi",
+    "category": "architecture",
+    "importance": "pro",
+    "minZoom": 6.5,
+    "geometry": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [118.8, -3.1],
+          [120.5, -3.2],
+          [120.4, -5.6],
+          [119.3, -5.6],
+          [118.8, -3.1]
+        ]
+      ]
+    },
+    "focusPoint": [119.78, -4.42],
+    "focusZoom": 7.8,
+    "regionLabel": "Sulawesi Selatan & Sulawesi Barat",
+    "islandGroup": "Sulawesi",
+    "provinceIds": ["ID-SN", "ID-SR"],
+    "summary": "Im Tiefland von Süd- und West-Sulawesi stehen traditionelle Bugis-/Makassar-Häuser auf sehr hohen, sauber ausgerichteten Holz- oder Betonpfählen (oft als Parkplatz/Schattenfläche darunter genutzt) mit Wellblechdach und typischem mehrstufigem Dreiecksgiebel.",
+    "proTips": [
+      "Hohe, luftige Stelzen (manchmal 2 m hoch, offener Raum darunter mit Hängematte oder Moped) + grüne Berge im Hintergrund = Süd-/West-Sulawesi.",
+      "Häufige Kennzeichen-Präfixe: `DD` (Makassar/Süd), `DP` (Parepare/Nord), `DW` (Bone/Ost) und `DC` (West-Sulawesi).",
+      "Auf der Süd-Halbinsel oft kombiniert mit flachen Reisfeldern und markanten Karstfelsen (Maros/Pangkep)."
+    ],
+    "exceptions": "Vereinzelte Bugis-Siedlungen gibt es auch an der Ostküste Kalimantans und in Südost-Sulawesi.",
+    "tags": ["bugis", "makassar", "stelzenhaus", "sulawesi selatan", "timpa laja", "dd", "dw"],
+    "images": [
+      {
+        "url": "/images/indonesia/bugis-house-sulawesi.jpg",
+        "caption": "Typisches hohes Bugis-Stelzenhaus in Sulawesi Selatan",
+        "fallbackVariant": "sulawesi-house"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-4.5364,119.9082",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-standard-bollards",
+    "countryIso": "id",
+    "title": "Indonesische Standard-Bollards (Patok)",
+    "subtitle": "Schwarz-weiße Betonpfosten mit rotem oder weißem Reflektor",
+    "category": "bollards",
+    "importance": "must-know",
+    "minZoom": 8.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [110.22, -7.45]
+    },
+    "focusPoint": [110.22, -7.45],
+    "focusZoom": 10.5,
+    "regionLabel": "Landesweit (v. a. Nationalstraßen auf Java, Sumatra & Sulawesi)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JT", "ID-JB", "ID-JI"],
+    "summary": "Indonesische Leitpfosten (Patok Pengaman) sind gedrungene, quadratische oder leicht abgeschrägte weiße Betonpfosten mit schwarzer Kappe oder schwarzen Querstreifen und oft einem roten bzw. weißen Reflektor-Streifen.",
+    "proTips": [
+      "Kurze, massive Beton-Bollards (weiß mit schwarzem Kopf/Band + roter Reflektor) entlang von Kurven und Brücken sind klassisch für Indonesien.",
+      "Unterschied zu Malaysia: Malaysische Bollards sind meist schlanker aus Metall/Kunststoff mit großem weiß-rotem Reflektor-Schild; indonesische sind fast immer massiver bemalter Beton.",
+      "Kilometersteine (Patok Kilometer) sind ebenfalls weiß-gelb oder weiß-schwarz aus Beton und nennen oft die Abkürzung der nächsten großen Stadt (z. B. `BDG`, `SMG`, `SBY`, `MDN`)."
+    ],
+    "exceptions": "Auf neueren Mautstraßen (Jalan Tol) stehen statt Beton-Patoks moderne flexible Kunststoff-Leitpfosten.",
+    "tags": ["bollard", "patok", "beton", "reflektor", "kilometerstein", "must-know"],
+    "images": [
+      {
+        "url": "/images/indonesia/standard-bollard.jpg",
+        "caption": "Klassischer weiß-schwarzer Beton-Bollard (Patok) am Straßenrand",
+        "fallbackVariant": "bollard"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.4481,110.2194",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-sumatra-yellow-black-bollards",
+    "countryIso": "id",
+    "title": "Gelb-schwarze Kurven- & Brücken-Bollards",
+    "subtitle": "Kontraststarke Betonpfosten im Bergland von Sumatra & Sulawesi",
+    "category": "bollards",
+    "importance": "pro",
+    "minZoom": 9,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [100.56, -0.92]
+    },
+    "focusPoint": [100.56, -0.92],
+    "focusZoom": 10.5,
+    "regionLabel": "Sumatra-Hochland & Sulawesi-Passstraßen",
+    "islandGroup": "Sumatra",
+    "provinceIds": ["ID-SB", "ID-SU", "ID-BE"],
+    "summary": "An kurvigen Gebirgs- und Brückenabschnitten — besonders häufig auf der Trans-Sumatra-Route und Bergpässen — sind Beton-Bollards und Brückenbrüstungen auffällig gelb-schwarz gestreift.",
+    "proTips": [
+      "Gelb-schwarz gestreifte Brückenenden und gedrungene gelb-schwarze Betonpfosten gehören zu den verlässlichsten Indonesien-Signalen in dichten Dschungel-Runden.",
+      "Auf Kalimantan und Sulawesi sind Brückenpfosten häufig zusätzlich mit reflektierenden gelben Pfeilen versehen."
+    ],
+    "exceptions": "Kommt vereinzelt auch auf Java (z. B. Süd-Jawa Barat) vor — immer mit Architektur und Bodenfarbe abgleichen.",
+    "tags": ["bollard", "gelb-schwarz", "brücke", "sumatra", "kurve", "passstraße"],
+    "images": [
+      {
+        "url": "/images/indonesia/yellow-black-bollard.jpg",
+        "caption": "Gelb-schwarz gestreifte Betonpfosten an einer Gebirgsstraße auf Sumatra",
+        "fallbackVariant": "bollard"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-0.9196,100.5611",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-pln-concrete-poles",
+    "countryIso": "id",
+    "title": "PLN-Betonmasten mit 3-stufigen Isolatoren",
+    "subtitle": "Runde Betonmasten des staatlichen Versorgers PLN",
+    "category": "poles",
+    "importance": "must-know",
+    "minZoom": 8,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [107.61, -6.91]
+    },
+    "focusPoint": [107.61, -6.91],
+    "focusZoom": 10.2,
+    "regionLabel": "Landesweit (sehr dicht auf Java, Bali & Hauptachsen)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JB", "ID-JT", "ID-JI", "ID-BA"],
+    "summary": "Die runden, glatten Betonmasten der staatlichen PLN (Perusahaan Listrik Negara) mit schmalem Metall-Querarm (Crossbar) und drei Keramik-Isolatoren sind ein Markenzeichen indonesischer Hauptstraßen.",
+    "proTips": [
+      "Achte auf das dicke Kabelbündel (schwarze isolierte Freileitungen + Glasfaser-Rollen) auf mittlerer Höhe der Masten.",
+      "Runde glatte Betonmasten OHNE quadratische Löcher (im Gegensatz zu Thailand) und mit typischem schmalem V- oder Horizontal-Querarm = sehr oft Indonesien.",
+      "Auf vielen Masten prangen gelbe `PLN`- oder `AWAS TEGANGAN TINGGI`-Warnhinweise."
+    ],
+    "exceptions": "Auf kleineren Nebenstraßen und im Osten werden statt Beton oft gestufte Metallrohrmasten eingesetzt.",
+    "tags": ["pln", "strommast", "betonmast", "isolator", "infrastruktur", "must-know"],
+    "images": [
+      {
+        "url": "/images/indonesia/pln-concrete-pole.jpg",
+        "caption": "Runder PLN-Betonmast mit charakteristischem Querarm und Kabelbündel",
+        "fallbackVariant": "pln-pole"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.9147,107.6098",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-pln-metal-striped-poles",
+    "countryIso": "id",
+    "title": "Gestufte Metallmasten & gelb-schwarze Streifen",
+    "subtitle": "Teleskop-Stahlmasten mit gelb-schwarzer oder schwarz-weißer Basis",
+    "category": "poles",
+    "importance": "must-know",
+    "minZoom": 8.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [116.84, -1.24]
+    },
+    "focusPoint": [116.84, -1.24],
+    "focusZoom": 10.2,
+    "regionLabel": "Stark verbreitet auf Außeninseln (Kalimantan, Sulawesi, Sumatra, NTT)",
+    "islandGroup": "Kalimantan",
+    "provinceIds": ["ID-KI", "ID-KS", "ID-SN", "ID-NT"],
+    "summary": "Neben Betonmasten nutzt Indonesien massenhaft gestufte Metallrohrmasten (nach oben verjüngend), die am Mastfuß oft schwarz-weiß oder gelb-schwarz gestreift bemalt sind.",
+    "proTips": [
+      "Teleskopartige, graue/silberne Stahlrohrmasten mit 2–3 sichtbaren Stufen + bunt bemalter Basis (schwarz-weiß oder gelb-schwarz) sind ein klassischer Indonesien-Meta-Check.",
+      "Besonders häufig in ländlichen Gebieten von Kalimantan, Sulawesi, Sumatra und Nusa Tenggara (leichter zu transportieren als Betonmasten).",
+      "Kleine gelbe/schwarze Nummerncodes am Mast helfen teils bei der Unterscheidung von Telkom- (schlanker, oft schwarz) und PLN-Masten."
+    ],
+    "exceptions": "Auch Malaysia nutzt Metallrohrmasten, aber dort findest du statt bemalter Streifen meist rechteckige schwarz-weiße Aufkleber-Bänder.",
+    "tags": ["metallmast", "pln", "telkom", "gelb-schwarz", "streifen", "außeninseln"],
+    "images": [
+      {
+        "url": "/images/indonesia/pln-metal-pole.jpg",
+        "caption": "Gestufter Metallrohrmast mit markanter Warnbemalung am Mastfuß",
+        "fallbackVariant": "pln-pole"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-1.2379,116.8529",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-road-markings-yellow-center",
+    "countryIso": "id",
+    "title": "Nationalstraßen-Markierung (Gelbe Mittellinie)",
+    "subtitle": "Seit 2019 gelbe Mittellinien exklusiv auf Jalan Nasional",
+    "category": "roads",
+    "importance": "pro",
+    "minZoom": 8.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [112.75, -7.28]
+    },
+    "focusPoint": [112.75, -7.28],
+    "focusZoom": 10.0,
+    "regionLabel": "Landesweit auf Nationalstraßen (Jalan Nasional)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JI", "ID-JT", "ID-JB", "ID-SU"],
+    "summary": "Seit einer landesweiten Reform (ab ca. 2019/2020) werden indonesische Nationalstraßen (Jalan Nasional) mit durchgehenden oder gestrichelten GELBEN Mittellinien und weißen Randlinien markiert — Provinz- und Kabupaten-Straßen bleiben weiß.",
+    "proTips": [
+      "Gelbe Mittellinie + weiße Randlinien in Gen4-Coverage = du befindest dich sicher auf einer Haupt-Nationalstraße (auf der Karte dick gelb/orange eingezeichnet)!",
+      "Schmale Asphaltstraßen komplett ohne Markierung mit grobem, hellem Splitt sind typisch für Nebenstraßen (Jalan Desa/Kabupaten).",
+      "Achte auf schwarz-weiß gestreifte Bordsteine (Kerb) in Städten und an Kreuzungen — extrem charakteristisch für ganz Indonesien."
+    ],
+    "exceptions": "Auf älterer Gen3-Coverage (vor 2019) haben auch Nationalstraßen noch weiße Mittellinien.",
+    "tags": ["straße", "mittellinie", "gelb", "jalan nasional", "bordstein", "markierung"],
+    "images": [
+      {
+        "url": "/images/indonesia/road-markings-yellow.jpg",
+        "caption": "Jalan Nasional mit gelber Mittellinie, weißen Randlinien und schwarz-weißem Bordstein",
+        "fallbackVariant": "road-markings"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.2819,112.7381",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-kabupaten-address-signs",
+    "countryIso": "id",
+    "title": "Kabupaten- & Kecamatan-Adressangaben (Kab. / Kec.)",
+    "subtitle": "Der wichtigste Champion-Meta für 5k-Pinpoints in Indonesien",
+    "category": "language",
+    "importance": "must-know",
+    "minZoom": 7.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [110.37, -7.79]
+    },
+    "focusPoint": [110.37, -7.79],
+    "focusZoom": 10.0,
+    "regionLabel": "Landesweit (Schulen, Behörden, Läden, Ortsbogen)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-YO", "ID-JT", "ID-JB", "ID-JI"],
+    "summary": "Fast jedes öffentliche Gebäude (Schulen `SDN`/`SMPN`, Dorfämter `Kantor Desa`, Moscheen, Werkstätten und grüne/weiße Eingangsbögen) druckt die vollständige Verwaltungshierarchie ab: `Desa` (Dorf) → `Kec.` (Kecamatan) → `Kab.` (Kabupaten).",
+    "proTips": [
+      "Scanne Schilder systematisch nach `KAB.` oder `KABUPATEN` (z. B. `KAB. GARUT`, `KAB. BANYUWANGI`, `KAB. GOWA`) — damit triffst du auf der Karte sofort die exakte Region!",
+      "Schul-Schilder (`SD NEGERI ...`, `SMPN ...`) hängen fast immer gut lesbar direkt an der Straße und nennen fast immer das Kabupaten.",
+      "Nutze den Kabupaten-Drill im Champion-Trainer dieser App, um die wichtigsten Kabupatens auf Java, Sumatra und Sulawesi auswendig zu lernen."
+    ],
+    "exceptions": "Bei Großstädten steht statt `Kab.` das Wort `Kota` (z. B. `Kota Malang`, `Kota Padang`).",
+    "tags": ["kabupaten", "kab", "kecamatan", "desa", "schule", "sdn", "must-know", "sprache"],
+    "images": [
+      {
+        "url": "/images/indonesia/kabupaten-sign.jpg",
+        "caption": "Behörden- und Schulschild mit expliziter Kec.- und Kab.-Angabe",
+        "fallbackVariant": "kab-sign"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.7956,110.3695",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-campaign-banners",
+    "countryIso": "id",
+    "title": "Wahlplakate & Caleg-Banner (DPRD)",
+    "subtitle": "Kostenlose Regions- & Kabupaten-Angaben an jeder Straßenecke",
+    "category": "language",
+    "importance": "pro",
+    "minZoom": 8.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [106.82, -6.59]
+    },
+    "focusPoint": [106.82, -6.59],
+    "focusZoom": 10.2,
+    "regionLabel": "Landesweit (besonders dicht in Gen4 2023/2024)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JB", "ID-JT", "ID-JI", "ID-SU"],
+    "summary": "Bunte Politik-Banner (Caleg-Wahlplakate) hängen überall an Bäumen und Masten und nennen fast immer den Wahlbezirk (`DPRD KAB. ...` oder `DPRD PROVINSI ...`) sowie die Stadt.",
+    "proTips": [
+      "Suche auf Wahlplakaten direkt nach der Zeile `CALON ANGGOTA DPRD KAB. <NAME>` — das liefert dir selbst mitten im Nirgendwo das exakte Kabupaten.",
+      "Auch Parteikürzel + `DPC <STADT>` (Dewan Pimpinan Cabang) nennen zuverlässig das lokale Kabupaten bzw. die Kota.",
+      "Bonus: `DPD` / `DPRD Provinsi` nennt immerhin direkt die Provinz!"
+    ],
+    "exceptions": "Bei `DPR RI` handelt es sich um das nationale Parlament — hier steht meist nur der Wahlkreis (`DAPIL JABAR III`, `JATIM V`, etc.), der aber immer noch die Provinz verrät (`JABAR` = Jawa Barat, `JATENG` = Jawa Tengah, `JATIM` = Jawa Timur, `SUMUT` = Sumatera Utara, `SULSEL` = Sulawesi Selatan).",
+    "tags": ["wahlplakat", "banner", "dprd", "caleg", "dapil", "abkürzungen", "sprache"],
+    "images": [
+      {
+        "url": "/images/indonesia/campaign-banner.jpg",
+        "caption": "Typisches indonesisches DPRD-Wahlbanner mit direkter Kabupaten-Nennung",
+        "fallbackVariant": "banner"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.5971,106.8060",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-pertamina-stations",
+    "countryIso": "id",
+    "title": "Pertamina-Tankstellen & Regions-Code",
+    "subtitle": "Die erste Ziffer der SPBU-Nummer verrät die Großregion!",
+    "category": "signs",
+    "importance": "must-know",
+    "minZoom": 8,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [106.83, -6.21]
+    },
+    "focusPoint": [106.83, -6.21],
+    "focusZoom": 10.0,
+    "regionLabel": "Landesweit (SPBU-Codes 1x bis 8x)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JK", "ID-JB", "ID-JT", "ID-JI"],
+    "summary": "Staatliche Pertamina-Tankstellen (rot-weiß-blaues Dach) tragen auf dem großen Preismast eine 7- bis 8-stellige SPBU-Nummer (z. B. `34.123.04`). Die allererste Ziffer codiert direkt die indonesische Großregion!",
+    "proTips": [
+      "Merke die SPBU-Startziffern: `1` = Nord-Sumatra (Aceh–Riau), `2` = Süd-Sumatra (Jambi–Lampung), `3` = West-Java/Jakarta/Banten, `4` = Zentral-Java & Yogyakarta.",
+      "`5` = Ost-Java, Bali & Nusa Tenggara (NTB/NTT), `6` = ganz Kalimantan, `7` = ganz Sulawesi, `8` = Maluku & Papua!",
+      "Die zweite Ziffer zeigt den Typ (`1` = staatlich COCO, `3` = CODO, `4` = privat DODO), dahinter folgt oft direkt die Postleitzahl."
+    ],
+    "exceptions": "Sehr kleine Dorf-Tankstellen („Pertashop“) haben teils abweichende Kurznummern ohne klassische 8-stellige SPBU-Tafel.",
+    "tags": ["pertamina", "spbu", "tankstelle", "code", "region", "must-know", "schilder"],
+    "images": [
+      {
+        "url": "/images/indonesia/pertamina-station.jpg",
+        "caption": "Pertamina-SPBU-Tafel: Erste Ziffer = indonesische Großregion (1–8)",
+        "fallbackVariant": "pertamina"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.2088,106.8456",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-license-plates-system",
+    "countryIso": "id",
+    "title": "Kennzeichen-System & Regions-Präfixe",
+    "subtitle": "Schwarz-weiß (alt) / Weiß-schwarz (neu) + 1–2 Buchstaben-Region",
+    "category": "signs",
+    "importance": "must-know",
+    "minZoom": 7.5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [107.62, -6.92]
+    },
+    "focusPoint": [107.62, -6.92],
+    "focusZoom": 9.8,
+    "regionLabel": "Landesweit (z. B. B Jakarta, D Bandung, DK Bali, N Malang)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JK", "ID-JB", "ID-BA", "ID-JI"],
+    "summary": "Indonesische Kennzeichen sind einzigartig durch ihre zwei markanten, kurzen weißen Querblöcke (oder ab 2022 weiße Schilder mit schwarzer Schrift) und die hochpräzisen 1- bis 2-Buchstaben-Regionscodes.",
+    "proTips": [
+      "Selbst wenn das Kennzeichen verpixelt ist: Schwarzes Schild mit 3 weißen Textblöcken + dünner weißer Rahmen (unten Monat/Jahr) = sofort Indonesien (oder Malaysia — checke Straßen/Bollards!).",
+      "Wichtigste Java-Präfixe: `B` Jakarta, `D` Bandung, `H` Semarang, `AB` Yogyakarta, `AD` Solo, `L` Surabaya, `N` Malang. Außeninseln: `BK` Medan, `BA` Padang, `DK` Bali, `DD` Makassar, `DA` Banjarmasin, `KT` Ost-Kalimantan.",
+      "Die komplette, durchsuchbare Kennzeichen-Tabelle findest du im Länder-Info-Drawer links unter dem Tab „Kennzeichen“!"
+    ],
+    "exceptions": "Seit 2022 sind weiße Privatkennzeichen mit schwarzer Schrift im Umlauf — in Gen4-Coverage ab 2023 siehst du eine Mischung aus schwarzen und weißen Schildern.",
+    "tags": ["kennzeichen", "plate", "b", "dk", "d", "n", "l", "bk", "schilder", "must-know"],
+    "images": [
+      {
+        "url": "/images/indonesia/license-plate.jpg",
+        "caption": "Indonesisches Kennzeichen-Format (alt schwarz / neu weiß) mit Regions-Code",
+        "fallbackVariant": "license-plate"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.9218,107.6071",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-cigarette-ads-warung",
+    "countryIso": "id",
+    "title": "Zigaretten-Werbung & Indomaret/Alfamart",
+    "subtitle": "Djarum, Gudang Garam, Sampoerna & lokale Telefonvorwahlen",
+    "category": "signs",
+    "importance": "pro",
+    "minZoom": 9,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [110.42, -6.99]
+    },
+    "focusPoint": [110.42, -6.99],
+    "focusZoom": 10.5,
+    "regionLabel": "Landesweit (Städte & Dörfer)",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-JT", "ID-JB", "ID-JI"],
+    "summary": "Fast jeder kleine Laden (Warung) in Indonesien trägt bunte Werbebanner von Kretek-Zigarettenmarken (Djarum, Gudang Garam, Sampoerna, Surya) sowie Mini-Märkte wie Indomaret und Alfamart — ideal zur schnellen Landes- und Ortsidentifikation.",
+    "proTips": [
+      "Auf den roten/blauen Schildern von `Indomaret` und `Alfamart` steht fast immer der exakte Straßen- oder Ortsname direkt unter dem Logo!",
+      "Schau auf Festnetz-Vorwahlen auf Ladenschildern: `021` Jakarta, `022` Bandung, `024` Semarang, `0274` Yogyakarta, `031` Surabaya, `0361` Bali, `061` Medan, `0411` Makassar.",
+      "Die Schreibweise `Jl.` (Jalan = Straße), `Gg.` (Gang = Gasse) und `Warung` / `Toko` ist unverwechselbar Indonesien."
+    ],
+    "exceptions": "Handynummern beginnen fast immer mit `08...` und verraten leider keine Region.",
+    "tags": ["warung", "indomaret", "alfamart", "zigaretten", "vorwahl", "djarum", "schilder"],
+    "images": [
+      {
+        "url": "/images/indonesia/java-street-signs.jpg",
+        "caption": "Indonesische Geschäftsstraße mit typischen Laden- und Werbeschildern",
+        "fallbackVariant": "java-street"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-6.9932,110.4203",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-regional-scripts-java-bali-lampung",
+    "countryIso": "id",
+    "title": "Regionale Zierschriften auf Ortsschildern",
+    "subtitle": "Aksara Bali, Aksara Jawa (Yogyakarta/Solo) & Aksara Lampung",
+    "category": "language",
+    "importance": "pro",
+    "minZoom": 7,
+    "geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [110.1, -7.5],
+            [111.1, -7.5],
+            [111.1, -8.15],
+            [110.1, -8.15],
+            [110.1, -7.5]
+          ]
+        ],
+        [
+          [
+            [104.2, -4.4],
+            [105.9, -4.4],
+            [105.9, -5.9],
+            [104.2, -5.9],
+            [104.2, -4.4]
+          ]
+        ]
+      ]
+    },
+    "focusPoint": [110.365, -7.792],
+    "focusZoom": 8.6,
+    "regionLabel": "Yogyakarta/Solo (Javanisch), Bali (Balinesisch) & Lampung",
+    "islandGroup": "Java",
+    "provinceIds": ["ID-YO", "ID-JT", "ID-LA", "ID-BA"],
+    "summary": "Obwohl ganz Indonesien lateinische Schrift nutzt, zeigen Straßenschilder und Behörden in bestimmten Regionen traditionelle Zweitschriften: geschwungenes Aksara Jawa (Yogyakarta & Surakarta), Aksara Bali (Bali) und das eckige Aksara Lampung (Süd-Sumatra).",
+    "proTips": [
+      "Javanische Schrift (runde, wellenförmige Bögen) auf grünen Straßenschildern = extrem oft DI Yogyakarta oder Surakarta (Solo).",
+      "Eckige, diagonale Strichschrift (Aksara Lampung) unter dem lateinischen Namen = sicher Provinz Lampung!",
+      "Auch in West-Java (Bandung/Sunda) taucht vereinzelt Aksara Sunda auf modernen Straßenschildern auf."
+    ],
+    "exceptions": "Aksara Bali und Aksara Jawa sehen sich für Einsteiger sehr ähnlich — trenne sie sofort über Tempel-Architektur (Bali) vs. javanische Stadtbilder.",
+    "tags": ["schrift", "aksara", "yogyakarta", "solo", "lampung", "bali", "sprache"],
+    "images": [
+      {
+        "url": "/images/indonesia/regional-scripts.jpg",
+        "caption": "Zweisprachiges Straßenschild mit traditioneller Aksara-Schrift in Yogyakarta",
+        "fallbackVariant": "kab-sign"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-7.7926,110.3658",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-google-car-gen3-gen4",
+    "countryIso": "id",
+    "title": "Google-Car & Coverage-Meta (Gen3 vs. Gen4)",
+    "subtitle": "Linksverkehr, Kamera-Generationen & Coverage-Lücken im Osten",
+    "category": "coverage",
+    "importance": "must-know",
+    "minZoom": 5,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [118.0, -2.5]
+    },
+    "focusPoint": [118.0, -2.5],
+    "focusZoom": 5.5,
+    "regionLabel": "Gesamt-Indonesien (Archipel-Übersicht)",
+    "islandGroup": "Sulawesi",
+    "provinceIds": ["ID-SN", "ID-KI", "ID-JB"],
+    "summary": "Indonesien besitzt extrem dichte Street-View-Coverage (Gen3 & Gen4) auf Java, Bali, Sumatra, Sulawesi und Süd-/West-/Ost-Kalimantan, während Zentral-Kalimantan, Maluku und Papua nur ausgewählte Korridore und Städte abdecken.",
+    "proTips": [
+      "Schalte in GeoMeta Atlas mit Taste `S` das offizielle Street View Coverage Overlay ein, um Coverage-Lücken (z. B. im Inneren von Kalimantan, Nord-Maluku und Papua) exakt zu lernen!",
+      "In Papua gibt es offizielle Street View Coverage fast nur rund um Jayapura/Sentani, Sorong, Manokwari, Merauke und Timika — niemals mitten im Hochland.",
+      "Auf den Maluku-Inseln konzentriert sich die Coverage vor allem auf Ambon, Ternate, Tidore und Teile von Halmahera/Seram."
+    ],
+    "exceptions": "Google baut die Gen4-Coverage in Indonesien stetig aus (u. a. neue Strecken auf Flores, Sumbawa, Sumba und Sulawesi).",
+    "tags": ["coverage", "google car", "gen3", "gen4", "papua", "maluku", "street view", "must-know"],
+    "images": [
+      {
+        "url": "/images/indonesia/google-car-meta.jpg",
+        "caption": "Kamera- & Fahrzeug-Meta (Gen3/Gen4) im indonesischen Linksverkehr",
+        "fallbackVariant": "google-car"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-5.1477,119.4327",
+    "sourceRef": "plonkit.net/indonesia"
+  },
+  {
+    "id": "id-papua-maluku-coverage-pockets",
+    "countryIso": "id",
+    "title": "Papua & Maluku Coverage-Inseln",
+    "subtitle": "Begrenzte Street-View-Cluster rund um Jayapura, Sorong & Ambon",
+    "category": "coverage",
+    "importance": "niche",
+    "minZoom": 6,
+    "geometry": {
+      "type": "Point",
+      "coordinates": [140.69, -2.54]
+    },
+    "focusPoint": [140.69, -2.54],
+    "focusZoom": 8.5,
+    "regionLabel": "Jayapura, Sorong, Merauke (Papua) & Ambon/Ternate (Maluku)",
+    "islandGroup": "Papua",
+    "provinceIds": ["ID-PA", "ID-PD", "ID-PS", "ID-MA", "ID-MU"],
+    "summary": "Wenn die Landschaft tropisch-wild wirkt, die Bevölkerung melanesisch geprägt ist und Kennzeichen mit `PA`, `PB`, `DE` oder `DG` beginnen, kommen nur wenige konkrete Street-View-Inseln infrage.",
+    "proTips": [
+      "Merauke (Papua Selatan) ist extrem flach, offen und wirkt fast wie Nord-Australien mit Eukalyptus/Savanne und roten Schildern (`PA`).",
+      "Jayapura & Sentani (Papua) liegen an steilen grünen Küstenhügeln rund um die Bucht und den Sentani-See (`PA`).",
+      "Ambon (`DE`) und Ternate (`DG`) bieten steile Vulkan-Küsten mit Blick auf Nachbarinseln — Ternate hat den markanten Vulkan Gamalama im Zentrum."
+    ],
+    "exceptions": "Prüfe bei vermeintlichen Papua-Runden immer zuerst Nord-Sulawesi (Manado/Bitung, ebenfalls stark christlich, aber `DB`-Kennzeichen).",
+    "tags": ["papua", "jayapura", "merauke", "sorong", "maluku", "ambon", "ternate", "pa", "pb", "coverage"],
+    "images": [
+      {
+        "url": "/images/indonesia/papua-jayapura.jpg",
+        "caption": "Küstenstraße und hügelige Landschaft rund um Jayapura (Papua)",
+        "fallbackVariant": "volcano"
+      }
+    ],
+    "streetViewUrl": "https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=-2.5489,140.7017",
+    "sourceRef": "plonkit.net/indonesia"
+  }
+]

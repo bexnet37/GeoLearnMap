@@ -1,0 +1,19 @@
+services:
+  geometa-atlas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: geometa-atlas
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/cache/nginx
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      - TZ=Europe/Berlin
