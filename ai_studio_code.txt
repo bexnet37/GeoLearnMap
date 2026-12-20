@@ -1,0 +1,242 @@
+[
+  {
+    "Zeit": "00:15-00:35",
+    "Region / Provinz / Kabupaten": "Aceh (v. a. Süden, z. B. Lipatkajang)",
+    "Kategorie": "Mast",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "North-Sumatra-Look (Ölpalmen) + asymmetrische Masten (1 Isolator links, 2 rechts)",
+    "Ausnahmen / Verwechslung": "Kaum Coverage; Verwechslung mit North Sumatra"
+  },
+  {
+    "Zeit": "00:46-01:25",
+    "Region / Provinz / Kabupaten": "North Sumatra / Nias Island",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Bodendecker-Pflanze mit grünen und teils rot-violetten Blättern an fast jedem Straßenrand",
+    "Ausnahmen / Verwechslung": "In Indonesien praktisch exklusiv Nias"
+  },
+  {
+    "Zeit": "01:31-01:55",
+    "Region / Provinz / Kabupaten": "North Sumatra / Nias Island",
+    "Kategorie": "Mast",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Asymmetrische North-Sumatra-Masten (1 vs. 2 Isolatoren), zu ca. 90 % aus Metall",
+    "Ausnahmen / Verwechslung": "Festland-North-Sumatra meist Beton"
+  },
+  {
+    "Zeit": "01:57-02:27",
+    "Region / Provinz / Kabupaten": "North Sumatra (Zentrum, Toba, Nias)",
+    "Kategorie": "Arch",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Christliche Mehrheit, viele Kirchen; Religionskarte (02:09): Zentrum North Sumatra & Nias christlich",
+    "Ausnahmen / Verwechslung": "Auch Toraja, NTT, Nord-Sulawesi, West-Kali-Inland, Papua christlich"
+  },
+  {
+    "Zeit": "02:35-03:07",
+    "Region / Provinz / Kabupaten": "North Sumatra / Nias Selatan (Teluk Dalam)",
+    "Kategorie": "Arch",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Traditionelle Nias-Häuser (Omo Sebua): extrem hohes, steiles Dach mit horizontalen Querstreben",
+    "Ausnahmen / Verwechslung": "Selten zu sehen"
+  },
+  {
+    "Zeit": "03:20-03:55",
+    "Region / Provinz / Kabupaten": "North Sumatra / Nias Island",
+    "Kategorie": "Straße",
+    "Prio": "Niche",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Aufgehäufte Steine/Geröllhaufen am Straßenrand und in Vorgärten (Bauaktivität)",
+    "Ausnahmen / Verwechslung": "Nur in semi-urbanen Orten"
+  },
+  {
+    "Zeit": "04:05-04:40",
+    "Region / Provinz / Kabupaten": "North Sumatra (Nord-/Ostküste)",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Top-Split: flach, gerade Gitter-Straßen, endlose Ölpalmenplantagen",
+    "Ausnahmen / Verwechslung": "Verwechslung mit Riau (dort aber anderes Mast-/Klima-Set)"
+  },
+  {
+    "Zeit": "04:45-05:22",
+    "Region / Provinz / Kabupaten": "North Sumatra / Medan",
+    "Kategorie": "Straße",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Striktes N-S / O-W-Straßenraster in Medan; Umland mit Maisfeldern (statt nur Ölpalmen/Reis)",
+    "Ausnahmen / Verwechslung": "Gitter-Stadtbild für Indonesien untypisch"
+  },
+  {
+    "Zeit": "05:25-06:35",
+    "Region / Provinz / Kabupaten": "North Sumatra",
+    "Kategorie": "Mast",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Asymmetrisch (2 Isolatoren links, 1 rechts) + Betonmast ragt über Querträger hinaus (Kreuzform)",
+    "Ausnahmen / Verwechslung": "Wenige Ausnahmen in West Sumatra & Riau (dort Streben anders)"
+  },
+  {
+    "Zeit": "07:25-08:15",
+    "Region / Provinz / Kabupaten": "North Sumatra (Hochland / Berastagi)",
+    "Kategorie": "Veg",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Kühles Plateau statt tropischer Küste: kleine Parzellen, Gemüseanbau, Gewächshäuser, keine Ölpalmen",
+    "Ausnahmen / Verwechslung": "Medan-Umland tropisch mit Bananen/Ölpalmen"
+  },
+  {
+    "Zeit": "08:20-08:53",
+    "Region / Provinz / Kabupaten": "North Sumatra / Lake Toba (Samosir)",
+    "Kategorie": "Sprache",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Zweisprachige Straßenschilder mit Batak-Schrift unter dem lateinischen Namen (z. B. Jl. Lumban Samosir)",
+    "Ausnahmen / Verwechslung": "Nur rund um Lake Toba / Samosir"
+  },
+  {
+    "Zeit": "08:56-09:38",
+    "Region / Provinz / Kabupaten": "North Sumatra / Lake Toba (Samosir)",
+    "Kategorie": "Arch",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Batak-Dächer: bootsförmig geschwungen mit sanfterer Kurve; oft auch Miniatur-Dächer auf Schreinen am Straßenrand",
+    "Ausnahmen / Verwechslung": "Verwechslung mit West-Sumatra-Dächern (diese sind deutlich spitzer/hörnerartiger)"
+  },
+  {
+    "Zeit": "09:42-10:35",
+    "Region / Provinz / Kabupaten": "North Sumatra / Karo (Gunung Sinabung)",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Markanter Vulkan Mount Sinabung aus flachem Hochland überall sichtbar, oft mit Rauchfahne",
+    "Ausnahmen / Verwechslung": "Kann durch Wolken/Nebel verdeckt sein"
+  },
+  {
+    "Zeit": "10:40-11:50",
+    "Region / Provinz / Kabupaten": "North Sumatra / Lake Toba (Hügel)",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Kahle, unbewaldete grüne Hügel (nur vereinzelte nachgepflanzte Bäume) + sehr schmale Straßen",
+    "Ausnahmen / Verwechslung": "Landschaftlich in Indonesien einzigartig"
+  },
+  {
+    "Zeit": "11:57-13:05",
+    "Region / Provinz / Kabupaten": "North Sumatra (Südküste / Mandailing Natal)",
+    "Kategorie": "Veg",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Hügelig, tropisch, hohe schlanke Sumatra-Palmen + North-Sumatra-Masten",
+    "Ausnahmen / Verwechslung": "Sieht aus wie West Sumatra, aber North-Sumatra-Mast"
+  },
+  {
+    "Zeit": "13:40-14:11",
+    "Region / Provinz / Kabupaten": "Riau",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Extrem flach, überall Ölpalmen; in Gen 3 Standard-Klick für Ölpalmen",
+    "Ausnahmen / Verwechslung": "Abgrenzen zu North Sumatra (Masten), Jambi, South Sumatra"
+  },
+  {
+    "Zeit": "14:35-15:18",
+    "Region / Provinz / Kabupaten": "Riau",
+    "Kategorie": "Arch",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Giebelhörner (Selembayung): gekreuzte/geschnitzte Holzverzierungen an der Dachspitze",
+    "Ausnahmen / Verwechslung": "Giebelhörner auch in Central Kali, South Sumatra, South Sula, aber Riau-Stil eigenständig"
+  },
+  {
+    "Zeit": "16:30-17:32",
+    "Region / Provinz / Kabupaten": "Riau (Dumai – Duri Korridor, Karte 16:40)",
+    "Kategorie": "Straße",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Palmöl-Pipelines direkt entlang mittelgroßer Straßen (Export zum Hafen Dumai)",
+    "Ausnahmen / Verwechslung": "Nur im Raum Dumai / Duri"
+  },
+  {
+    "Zeit": "17:37-17:50",
+    "Region / Provinz / Kabupaten": "Riau (z. B. Pekanbaru)",
+    "Kategorie": "Mast",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Mastmarkierung: weißer Text in rotem Oval/Kreis, darüber blauer Text",
+    "Ausnahmen / Verwechslung": "Nicht an jedem Mast (ca. jeder 5.)"
+  },
+  {
+    "Zeit": "17:58-18:28",
+    "Region / Provinz / Kabupaten": "Riau Islands (Batam, Bintan, Kundur, Karimun)",
+    "Kategorie": "Straße",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Nur diese 4 Inseln haben Coverage; Kundur mit auffällig orange-gelblicher unbefestigter Erde",
+    "Ausnahmen / Verwechslung": "Übrige Riau-Inseln (z. B. Lingga, Natuna) ohne Coverage"
+  },
+  {
+    "Zeit": "18:32-19:16",
+    "Region / Provinz / Kabupaten": "Riau Islands / Batam",
+    "Kategorie": "Arch",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Große geplante Stadt mit überall Rasterstraßen, moderner Optik ('scuffed Singapore'), sehr rote Erde",
+    "Ausnahmen / Verwechslung": "Urban evtl. mit Pekanbaru verwechselbar"
+  },
+  {
+    "Zeit": "19:18-20:43",
+    "Region / Provinz / Kabupaten": "Riau Islands (v. a. Batam), Riau, North Sumatra, West Kalimantan",
+    "Kategorie": "Arch",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Abgerundete/gebogene Wellblech-Vordächer (Malaysia/Thailand-Stil), in Batam an fast jedem Gebäude",
+    "Ausnahmen / Verwechslung": "Selten in West Sumatra oder Jambi; sonst nur Malaysia-Grenzprovinzen"
+  },
+  {
+    "Zeit": "21:00-22:13",
+    "Region / Provinz / Kabupaten": "Riau Islands / Bintan (inkl. Dompak)",
+    "Kategorie": "Arch",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Sehr rote Erde, viel unbebaute Leere mit einzelnen Neubauten/Baustellen; einzelner pyramidenförmiger Berg (Mount Bintan) im Zentrum",
+    "Ausnahmen / Verwechslung": "Rote Erde im ländlichen Raum teils ähnlich zu Bangka"
+  },
+  {
+    "Zeit": "22:40-23:18",
+    "Region / Provinz / Kabupaten": "West Sumatra",
+    "Kategorie": "Straße",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Reiche Provinz: sehr gute Straßenqualität (oft schmale Straßen mit weißen Seitenlinien), sehr hügelig, Sumatra-Palmen",
+    "Ausnahmen / Verwechslung": "Schmale gute Bergstraßen verwechselbar mit Bali oder Nord-Sulawesi"
+  },
+  {
+    "Zeit": "23:22-24:25",
+    "Region / Provinz / Kabupaten": "West Sumatra",
+    "Kategorie": "Mast",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Symmetrischer Mast mit 2 schrägen Diagonalstreben im spitzeren Winkel (~35–40°), leicht abgesetzt von Mastmitte/Querträger-Kreuzung",
+    "Ausnahmen / Verwechslung": "Maluku/West-Kali-Mast hat genau 45°-Streben direkt am Mast ansetzend"
+  },
+  {
+    "Zeit": "24:31-25:05",
+    "Region / Provinz / Kabupaten": "West Sumatra (z. B. Bukittinggi)",
+    "Kategorie": "Arch",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Minangkabau-Dächer: extrem spitze, hochgezogene Hörner mit Metallspitzen oben",
+    "Ausnahmen / Verwechslung": "Spitzer als Lake-Toba-Batak-Dächer"
+  },
+  {
+    "Zeit": "25:09-26:12",
+    "Region / Provinz / Kabupaten": "Westl./Bergiges Sumatra (North Sumatra bis West-Lampung)",
+    "Kategorie": "Arch",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Dunkel verwittertes Metalldach in abgeschnittener Pyramiden-/Walmdachform, oft mit seitlichem Anbau",
+    "Ausnahmen / Verwechslung": "Schließt Kalimantan & Sulawesi aus"
+  },
+  {
+    "Zeit": "27:30-28:56",
+    "Region / Provinz / Kabupaten": "West Sumatra (Hochlandtäler)",
+    "Kategorie": "Veg",
+    "Prio": "Must",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Reisfelder auf Sumatra = meist West Sumatra (in erhöhten Tälern); Hütten in den Feldern haben Metalldächer",
+    "Ausnahmen / Verwechslung": "Java/Bali/Lombok/South Sula haben auch Reis; Feldhütten auf Java haben Ziegeldächer"
+  },
+  {
+    "Zeit": "29:14-29:33",
+    "Region / Provinz / Kabupaten": "Jambi",
+    "Kategorie": "Arch",
+    "Prio": "Niche",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Übergangs-Gradient zwischen Riau (Ölpalmen, Metalldächer) und South Sumatra (vereinzelte Ziegeldächer)",
+    "Ausnahmen / Verwechslung": "Schwer ohne klare Riau-/South-Sumatra-Merkmale"
+  },
+  {
+    "Zeit": "29:35-30:00",
+    "Region / Provinz / Kabupaten": "South Sumatra",
+    "Kategorie": "Veg",
+    "Prio": "Pro",
+    "Clue & Erkennungsmerkmal (kurz & präzise)": "Ineffiziente Landnutzung: auf einer Straßenseite Plantage (z. B. Kautschuk), gegenüber ungenutzter Wildwald/Busch",
+    "Ausnahmen / Verwechslung": "Typisches Muster für South Sumatra"
+  }
+]
