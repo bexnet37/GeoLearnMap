@@ -280,7 +280,8 @@ export function ClueImageCard({
   onZoom,
   heightClass = 'h-44',
   compact = false,
-}: ClueImageCardProps) {
+  fit = 'cover',
+}: ClueImageCardProps & { fit?: 'cover' | 'contain' }) {
   const [imgFailed, setImgFailed] = useState(false);
   const cat = CATEGORY_MAP[category];
   const canLoadImage =
@@ -290,17 +291,23 @@ export function ClueImageCard({
 
   return (
     <div
-      className={`group relative ${heightClass} w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900/90`}
+      className={`group relative ${heightClass} w-full overflow-hidden rounded-xl border border-white/10 bg-slate-950/90`}
     >
       {canLoadImage ? (
         <img
           src={image.url}
           alt={image.caption || title}
+          loading="lazy"
+          onClick={onZoom}
           onError={() => setImgFailed(true)}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+          className={`h-full w-full ${
+            fit === 'contain'
+              ? 'object-contain bg-slate-950 p-1'
+              : 'object-cover transition-transform duration-300 group-hover:scale-105'
+          } ${onZoom ? 'cursor-zoom-in' : ''}`}
         />
       ) : (
-        <div className="relative h-full w-full">
+        <div className="relative h-full w-full" onClick={onZoom}>
           <TacticalSvgIllustration variant={image.fallbackVariant} accent={cat.color} />
           {!compact && (
             <div className="absolute left-2.5 top-2.5 max-w-[calc(100%-3.5rem)] truncate rounded-md border border-white/10 bg-slate-950/75 px-2 py-0.5 text-[10px] font-medium text-slate-300 backdrop-blur-sm">
@@ -313,7 +320,10 @@ export function ClueImageCard({
       {onZoom && !compact && (
         <button
           type="button"
-          onClick={onZoom}
+          onClick={(e) => {
+            e.stopPropagation();
+            onZoom();
+          }}
           className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-lg border border-white/15 bg-slate-950/75 text-slate-200 opacity-85 backdrop-blur-md transition hover:bg-slate-900 hover:opacity-100 hover:text-white cursor-pointer"
           title="Bild vergrößern"
           aria-label="Bild vergrößern"
@@ -323,10 +333,94 @@ export function ClueImageCard({
       )}
 
       {image.caption && !compact && (
-        <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/70 to-transparent px-3 pb-2 pt-5 text-[11px] leading-snug text-slate-200">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/95 via-slate-950/75 to-transparent px-3 pb-2 pt-5 text-[11px] leading-snug text-slate-200">
           {image.caption}
         </div>
       )}
     </div>
   );
 }
+
+export function ClueImageGallery({
+  images,
+  category,
+  title,
+  heightClass = 'h-44',
+  onOpenLightbox,
+}: {
+  images: ClueImage[];
+  category: ClueCategory;
+  title: string;
+  heightClass?: string;
+  onOpenLightbox?: (index: number) => void;
+}) {
+  const [idx, setIdx] = useState(0);
+  if (!images.length) return null;
+  const safeIdx = idx < images.length ? idx : 0;
+  const active = images[safeIdx];
+
+  return (
+    <div className="space-y-1.5">
+      <div className="relative">
+        <ClueImageCard
+          key={active.url + safeIdx}
+          image={active}
+          category={category}
+          title={title}
+          heightClass={heightClass}
+          onZoom={onOpenLightbox ? () => onOpenLightbox(safeIdx) : undefined}
+        />
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIdx((prev) => (prev - 1 + images.length) % images.length);
+              }}
+              className="absolute left-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-xs font-bold text-white backdrop-blur-md transition hover:bg-slate-900 cursor-pointer"
+              aria-label="Vorheriges Bild"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIdx((prev) => (prev + 1) % images.length);
+              }}
+              className="absolute right-2 top-1/2 -translate-y-1/2 flex h-7 w-7 items-center justify-center rounded-full border border-white/20 bg-slate-950/80 text-xs font-bold text-white backdrop-blur-md transition hover:bg-slate-900 cursor-pointer"
+              aria-label="Nächstes Bild"
+            >
+              ›
+            </button>
+            <div className="pointer-events-none absolute left-2.5 top-2.5 rounded-md border border-white/15 bg-slate-950/80 px-2 py-0.5 font-mono-tech text-[10px] font-semibold text-slate-200 backdrop-blur-md">
+              {safeIdx + 1} / {images.length}
+            </div>
+          </>
+        )}
+      </div>
+
+      {images.length > 1 && (
+        <div className="flex items-center gap-1 overflow-x-auto pb-0.5">
+          {images.map((img, i) => (
+            <button
+              key={img.url + i}
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIdx(i);
+              }}
+              className={`h-1.5 flex-1 min-w-[16px] max-w-[36px] rounded-full transition cursor-pointer ${
+                i === safeIdx ? 'bg-emerald-400' : 'bg-white/15 hover:bg-white/30'
+              }`}
+              title={img.caption || `Bild ${i + 1}`}
+              aria-label={`Bild ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+

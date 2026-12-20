@@ -71,6 +71,17 @@ export type ClueGeometry =
   | { type: 'Polygon'; coordinates: [number, number][][] }
   | { type: 'MultiPolygon'; coordinates: [number, number][][][] };
 
+export interface ClueReferenceLink {
+  label: string;
+  url: string;
+  kind?: 'streetview' | 'guide' | 'video' | 'map' | 'quiz' | 'doc';
+}
+
+export interface ClueSubPoint {
+  title: string;
+  detail: string;
+}
+
 export interface Clue {
   id: string;
   countryIso: string;
@@ -94,11 +105,13 @@ export interface Clue {
   summary: string;
   background?: string;
   globalContext?: string;
+  subPoints?: ClueSubPoint[];
   proTips: string[];
   exceptions?: string;
   tags: string[];
   images: ClueImage[];
   streetViewUrl?: string;
+  referenceLinks?: ClueReferenceLink[];
   sourceRef?: string;
   updatedAt?: string;
 }

@@ -12,7 +12,7 @@ import { CATEGORY_MAP } from '../../data/categories';
 import { useUiStore } from '../../store/useUiStore';
 import type { Clue } from '../../types/clue';
 import { CategoryBadge, ImportanceBadge } from '../common/CategoryBadge';
-import { ClueImageCard } from '../common/ClueVisualFallback';
+import { ClueImageGallery } from '../common/ClueVisualFallback';
 import { IndonesiaMiniMap } from '../common/IndonesiaMiniMap';
 
 interface CompareModalProps {
@@ -21,29 +21,29 @@ interface CompareModalProps {
 
 const COMPARE_PRESETS: Array<{ label: string; left: string; right: string }> = [
   {
-    label: 'Architektur: Minangkabau vs. Toraja',
+    label: 'Dächer: Minangkabau vs. Lake Toba (Batak)',
     left: 'id-minangkabau-roofs',
-    right: 'id-toraja-tongkonan',
+    right: 'id-lake-toba-samosir',
   },
   {
-    label: 'Masten: Beton- vs. Metall-Mast',
-    left: 'id-pln-concrete-poles',
-    right: 'id-pln-metal-striped-poles',
+    label: 'Masten: Nord-Sumatra vs. West-Sumatra',
+    left: 'id-north-sumatra-poles',
+    right: 'id-west-sumatra-poles',
   },
   {
-    label: 'Stelzen: Kalimantan vs. Bugis',
+    label: 'Masten: Nord-Sulawesi U-Mast vs. Nusa-Mast',
+    left: 'id-northern-sulawesi-u-poles',
+    right: 'id-nusa-tenggara-poles',
+  },
+  {
+    label: 'Masten: West-Java Chile vs. Zentral-Java Trident',
+    left: 'id-west-java-chile-poles',
+    right: 'id-central-java-trident-poles',
+  },
+  {
+    label: 'Stelzen: Kalimantan vs. Bugis (Sulawesi)',
     left: 'id-stilt-houses-kalimantan-sumatra',
     right: 'id-bugis-sulawesi-houses',
-  },
-  {
-    label: 'Bollards: Standard vs. Gelb-Schwarz',
-    left: 'id-standard-bollards',
-    right: 'id-sumatra-yellow-black-bollards',
-  },
-  {
-    label: 'Vegetation: Sumba Savanne vs. Ölpalmen',
-    left: 'id-north-sumba-savanna',
-    right: 'id-oil-palm-sumatra-kalimantan',
   },
 ];
 
@@ -228,15 +228,18 @@ export function CompareModal({ clues }: CompareModalProps) {
                 </div>
               </div>
 
-              {clue.images[0] && (
-                <ClueImageCard
-                  image={clue.images[0]}
+              {clue.images.length > 0 && (
+                <ClueImageGallery
+                  key={clue.id}
+                  images={clue.images}
                   category={clue.category}
                   title={clue.title}
-                  heightClass="h-40"
-                  onZoom={() =>
+                  heightClass="h-44"
+                  onOpenLightbox={(i) =>
                     openLightbox({
-                      image: clue.images[0],
+                      image: clue.images[i],
+                      images: clue.images,
+                      initialIndex: i,
                       title: clue.title,
                       regionLabel: clue.regionLabel,
                     })
@@ -250,6 +253,20 @@ export function CompareModal({ clues }: CompareModalProps) {
               <p className="rounded-xl border border-white/8 bg-slate-900/55 p-3 leading-relaxed text-slate-200">
                 {clue.summary}
               </p>
+
+              {clue.subPoints && clue.subPoints.length > 0 && (
+                <div className="space-y-1.5 rounded-xl border border-violet-400/20 bg-violet-500/6 p-3">
+                  <div className="text-[10px] font-semibold uppercase tracking-wider text-violet-300">
+                    Varianten & Details
+                  </div>
+                  {clue.subPoints.map((sp, i) => (
+                    <div key={i} className="text-[11px] leading-relaxed text-slate-200">
+                      <span className="font-semibold text-white">{sp.title}: </span>
+                      <span className="text-slate-300">{sp.detail}</span>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div className="rounded-xl border border-emerald-400/20 bg-emerald-500/5 p-3">
                 <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-emerald-300">
@@ -286,17 +303,31 @@ export function CompareModal({ clues }: CompareModalProps) {
                 </div>
               )}
 
-              {clue.streetViewUrl && (
-                <a
-                  href={clue.streetViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-sky-300 hover:text-sky-200"
-                >
-                  <span>In Google Street View ansehen</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
+              <div className="flex flex-wrap items-center gap-2">
+                {clue.streetViewUrl && (
+                  <a
+                    href={clue.streetViewUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/30 bg-sky-500/15 px-2.5 py-1 text-[11px] font-semibold text-sky-200 hover:bg-sky-500/25"
+                  >
+                    <span>Street View</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {(clue.referenceLinks || []).slice(0, 2).map((lnk, i) => (
+                  <a
+                    key={lnk.url + i}
+                    href={lnk.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-slate-200 hover:border-sky-400/40 hover:text-white"
+                  >
+                    <span className="max-w-[180px] truncate">{lnk.label}</span>
+                    <ExternalLink className="h-3 w-3 text-sky-400" />
+                  </a>
+                ))}
+              </div>
             </div>
           ))}
         </div>

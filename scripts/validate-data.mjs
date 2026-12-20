@@ -93,10 +93,33 @@ async function main() {
           errors.push(`Unknown kabupatenId "${kid}" referenced by clue ${clue.id}`);
         }
       }
+      if (clue.streetViewUrl && !clue.streetViewUrl.startsWith('https://')) {
+        errors.push(`Invalid streetViewUrl on clue ${clue.id}: ${clue.streetViewUrl}`);
+      }
+      for (const link of clue.referenceLinks || []) {
+        if (!link.label || !link.url || !/^https?:\/\//.test(link.url)) {
+          errors.push(`Invalid referenceLink on clue ${clue.id}: ${JSON.stringify(link)}`);
+        }
+      }
+      for (const sp of clue.subPoints || []) {
+        if (!sp.title || !sp.detail) {
+          errors.push(`Incomplete subPoint on clue ${clue.id}`);
+        }
+      }
     }
 
+    for (const rlink of meta.resourceLinks || []) {
+      if (!rlink.label || !rlink.url || !/^https?:\/\//.test(rlink.url)) {
+        errors.push(`Invalid resourceLink in ${dir}/meta.json: ${JSON.stringify(rlink)}`);
+      }
+    }
+
+    const totalImages = clues.reduce((acc, c) => acc + (c.images?.length || 0), 0);
+    const totalLinks =
+      (meta.resourceLinks?.length || 0) +
+      clues.reduce((acc, c) => acc + (c.referenceLinks?.length || 0) + (c.streetViewUrl ? 1 : 0), 0);
     console.log(
-      `Validated ${country.iso2.toUpperCase()}: ${clues.length} clues, ${provinces.features.length} provinces, ${kabupatens.features.length} kabupatens.`,
+      `Validated ${country.iso2.toUpperCase()}: ${clues.length} clues, ${totalImages} images, ${totalLinks} links, ${provinces.features.length} provinces, ${kabupatens.features.length} kabupatens.`,
     );
   }
 

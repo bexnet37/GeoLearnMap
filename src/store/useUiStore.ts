@@ -5,14 +5,26 @@ export type AppMode = 'explore' | 'quiz';
 
 export interface LightboxPayload {
   image: ClueImage;
+  images?: ClueImage[];
+  initialIndex?: number;
   title: string;
   regionLabel: string;
 }
+
+export type CountryGuideAnchor =
+  | 'overview'
+  | 'must-know'
+  | 'pro'
+  | 'niche'
+  | 'admin'
+  | 'links';
 
 interface UiStoreState {
   appMode: AppMode;
   countryDrawerOpen: boolean;
   countryDrawerTab: 'overview' | 'plates' | 'provinces' | 'kabupatens';
+  countryGuideOpen: boolean;
+  countryGuideAnchor: CountryGuideAnchor;
   spotCheckOpen: boolean;
   filterDockCollapsed: boolean;
   searchModalOpen: boolean;
@@ -25,6 +37,8 @@ interface UiStoreState {
   setAppMode: (mode: AppMode) => void;
   setCountryDrawerOpen: (open: boolean) => void;
   openCountryDrawerTab: (tab: 'overview' | 'plates' | 'provinces' | 'kabupatens') => void;
+  setCountryGuideOpen: (open: boolean) => void;
+  openCountryGuideAt: (anchor?: CountryGuideAnchor) => void;
   setSpotCheckOpen: (open: boolean) => void;
   toggleFilterDock: () => void;
   setSearchModalOpen: (open: boolean) => void;
@@ -42,6 +56,8 @@ export const useUiStore = create<UiStoreState>((set) => ({
   appMode: 'explore',
   countryDrawerOpen: false,
   countryDrawerTab: 'overview',
+  countryGuideOpen: false,
+  countryGuideAnchor: 'overview',
   spotCheckOpen: false,
   filterDockCollapsed: false,
   searchModalOpen: false,
@@ -54,6 +70,14 @@ export const useUiStore = create<UiStoreState>((set) => ({
   setAppMode: (mode) => set({ appMode: mode }),
   setCountryDrawerOpen: (open) => set({ countryDrawerOpen: open }),
   openCountryDrawerTab: (tab) => set({ countryDrawerOpen: true, countryDrawerTab: tab }),
+  setCountryGuideOpen: (open) => set({ countryGuideOpen: open }),
+  openCountryGuideAt: (anchor = 'overview') =>
+    set({
+      countryGuideOpen: true,
+      countryGuideAnchor: anchor,
+      countryDrawerOpen: false,
+      spotCheckOpen: false,
+    }),
   setSpotCheckOpen: (open) => set({ spotCheckOpen: open }),
   toggleFilterDock: () => set((s) => ({ filterDockCollapsed: !s.filterDockCollapsed })),
   setSearchModalOpen: (open) => set({ searchModalOpen: open }),

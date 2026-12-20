@@ -18,6 +18,32 @@ export interface LicensePlatePrefix {
   notes?: string;
 }
 
+export interface CountryCoverageNote {
+  title: string;
+  badge?: string;
+  detail: string;
+}
+
+export interface PostalCodeZone {
+  prefix: string;
+  region: string;
+  islandGroup: string;
+}
+
+export interface CardinalDirectionEntry {
+  indonesian: string;
+  german: string;
+  english: string;
+  note?: string;
+}
+
+export interface CountryResourceLink {
+  label: string;
+  category: 'guide' | 'doc' | 'video' | 'quiz' | 'map' | 'community';
+  url: string;
+  note?: string;
+}
+
 export interface CountryMeta {
   schemaVersion: 1;
   iso2: string;
@@ -48,6 +74,10 @@ export interface CountryMeta {
     level2Plural: string;
   };
   googleCarMeta: string[];
+  coverageGenerations?: CountryCoverageNote[];
+  postalCodeZones?: PostalCodeZone[];
+  cardinalDirections?: CardinalDirectionEntry[];
+  resourceLinks?: CountryResourceLink[];
   licensePlateSystem: {
     format: string;
     colorNote: string;

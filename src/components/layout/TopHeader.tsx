@@ -1,5 +1,5 @@
 import {
-  ChevronDown,
+  BookOpen,
   Compass,
   GitCompareArrows,
   Map as MapIcon,
@@ -27,11 +27,12 @@ export function TopHeader({
 }: TopHeaderProps) {
   const {
     appMode,
-    countryDrawerOpen,
+    countryGuideOpen,
     spotCheckOpen,
     compareSlots,
     setAppMode,
-    setCountryDrawerOpen,
+    setCountryGuideOpen,
+    openCountryGuideAt,
     setSpotCheckOpen,
     setSearchModalOpen,
     setCompareModalOpen,
@@ -43,7 +44,7 @@ export function TopHeader({
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-3">
-      {/* Left Cluster: Brand + Country Info Trigger */}
+      {/* Left Cluster: Brand + Fullscreen Country Guide Trigger */}
       <div className="pointer-events-auto flex items-center gap-2 shrink-0">
         <div className="glass-panel flex items-center gap-2.5 whitespace-nowrap rounded-2xl px-3.5 py-2">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/20 text-emerald-300">
@@ -54,66 +55,67 @@ export function TopHeader({
               GeoMeta Atlas
             </h1>
             <p className="hidden text-[10px] text-slate-400 sm:block">
-              Alpha 1.1 · Semantic Atlas
+              Alpha 1.2 · Semantic Atlas
             </p>
           </div>
         </div>
 
         <button
-          id="btn-country-drawer"
+          id="btn-country-guide"
           type="button"
           onClick={() => {
-            const next = !countryDrawerOpen;
-            setCountryDrawerOpen(next);
-            if (next) {
-              setSpotCheckOpen(false);
+            if (countryGuideOpen) {
+              setCountryGuideOpen(false);
+            } else {
               setSpotCheckPickMode(false);
+              openCountryGuideAt('overview');
             }
           }}
-          className={`glass-panel flex items-center gap-2 whitespace-nowrap rounded-2xl px-3 py-2 text-xs transition cursor-pointer ${
-            countryDrawerOpen
-              ? 'border-emerald-400/50 bg-emerald-950/70 text-emerald-100'
-              : 'text-slate-100 hover:border-white/25 hover:bg-slate-900/90'
+          className={`glass-panel flex items-center gap-2.5 whitespace-nowrap rounded-2xl px-3 py-2 text-xs transition cursor-pointer ${
+            countryGuideOpen
+              ? 'border-emerald-400/50 bg-emerald-950/75 text-emerald-100'
+              : 'text-slate-100 hover:border-emerald-400/40 hover:bg-slate-900/90'
           }`}
-          title="Länder-Stammdaten, Kennzeichen, Provinzen & Kabupatens öffnen"
+          title="Fullscreen Länder-Guide (Plonk-It-Style mit allen Metas, Bildern, Kennzeichen & Links) öffnen"
         >
-          <span className="inline-flex h-5 w-7 items-center justify-center rounded bg-rose-600/90 text-[10px] font-bold text-white shadow-sm">
+          <span className="inline-flex h-5 w-7 items-center justify-center rounded bg-gradient-to-b from-rose-600 from-50% to-slate-100 to-50% text-[9px] font-black text-slate-950 shadow-sm">
             {meta.iso2.toUpperCase()}
           </span>
           <div className="text-left leading-tight">
-            <div className="font-semibold text-white">{meta.nameDe}</div>
+            <div className="flex items-center gap-1.5 font-semibold text-white">
+              <span>{meta.nameDe}</span>
+              <span className="inline-flex items-center gap-1 rounded-md border border-emerald-400/35 bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-200">
+                <BookOpen className="h-3 w-3" />
+                Länder-Guide
+              </span>
+            </div>
             <div className="hidden text-[10px] text-slate-400 md:block">
-              {provinceCount} Prov. · {kabupatenCount} Kab. · {clueCount} Metas
+              {clueCount} Metas · {provinceCount} Prov. · {kabupatenCount} Kab.
             </div>
           </div>
-          <ChevronDown
-            className={`h-3.5 w-3.5 text-slate-400 transition-transform ${
-              countryDrawerOpen ? 'rotate-180 text-emerald-300' : ''
-            }`}
-          />
         </button>
       </div>
 
       {/* Center Cluster: Global Quick Search */}
-      <div className="pointer-events-auto hidden flex-1 justify-center xl:flex">
+      <div className="pointer-events-auto hidden min-w-0 flex-1 justify-center xl:flex">
         <button
           id="btn-global-search"
           type="button"
           onClick={() => setSearchModalOpen(true)}
-          className="glass-panel flex w-full max-w-md items-center justify-between gap-3 rounded-2xl px-3.5 py-2 text-xs text-slate-400 transition hover:border-white/25 hover:text-slate-200 cursor-pointer"
+          className="glass-panel flex w-full max-w-[260px] 2xl:max-w-md items-center justify-between gap-2 rounded-2xl px-3 py-2 text-xs text-slate-400 transition hover:border-white/25 hover:text-slate-200 cursor-pointer"
         >
           <span className="flex items-center gap-2 truncate">
-            <Search className="h-3.5 w-3.5 text-slate-400" />
-            <span>Suche Clues, Provinzen, Kabupatens oder Kennzeichen (DK, Sumba)...</span>
+            <Search className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+            <span className="truncate">Suche Clues, Provinzen, Kabupatens...</span>
           </span>
-          <kbd className="rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-300">
+          <kbd className="shrink-0 rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-300">
             ⌘K
           </kbd>
         </button>
       </div>
 
       {/* Right Cluster: Search (compact) + Mode Switcher + Spot-Check + Compare */}
-      <div className="pointer-events-auto flex items-center gap-2">
+      <div className="pointer-events-auto flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() => setSearchModalOpen(true)}
@@ -143,7 +145,7 @@ export function TopHeader({
             type="button"
             onClick={() => {
               setAppMode('quiz');
-              setCountryDrawerOpen(false);
+              setCountryGuideOpen(false);
               setSpotCheckOpen(false);
               setSpotCheckPickMode(false);
               resetToSetup();
@@ -168,7 +170,7 @@ export function TopHeader({
             const next = !spotCheckOpen;
             setSpotCheckOpen(next);
             if (next) {
-              setCountryDrawerOpen(false);
+              setCountryGuideOpen(false);
               setSpotCheckPickMode(true);
             } else {
               setSpotCheckPickMode(false);

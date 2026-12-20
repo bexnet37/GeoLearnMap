@@ -16,9 +16,23 @@
   },
   "callingCode": "+62",
   "tld": ".id",
-  "languages": ["Bahasa Indonesia", "Javanisch", "Sundanesisch", "Balinesisch", "Minangkabau", "Buginesisch"],
-  "scripts": ["Lateinisch (Standard)", "Balinesische & Javanische Zierschrift auf Ortsschildern"],
-  "bounds": [[94.8, -11.2], [141.1, 6.2]],
+  "languages": [
+    "Bahasa Indonesia",
+    "Javanisch",
+    "Sundanesisch",
+    "Balinesisch",
+    "Minangkabau",
+    "Batak",
+    "Buginesisch"
+  ],
+  "scripts": [
+    "Lateinisch (Standard)",
+    "Balinesisch, Javanisch, Sundanesisch, Lampung & Batak als Zierschriften auf Ortsschildern"
+  ],
+  "bounds": [
+    [94.8, -11.2],
+    [141.1, 6.2]
+  ],
   "defaultCenter": [115.5, -3.3],
   "defaultZoom": 4.8,
   "adminLevels": {
@@ -28,14 +42,149 @@
     "level2Plural": "Kabupatens & Kota"
   },
   "googleCarMeta": [
-    "Linksverkehr im gesamten Archipel — zuverlässigstes Sofort-Kriterium gegen Philippinen/Lateinamerika.",
-    "Überwiegend Gen3- und Gen4-Coverage (blaues/weißes/schwarzes Fahrzeug, meist ohne Dachgepäckträger).",
-    "Gen4 ist seit 2021–2025 extrem dicht auf Java, Bali, Sumatra, Sulawesi und Kalimantan; Papua & Maluku haben nur punktuelle Coverage (z. B. rund um Jayapura, Sorong, Merauke, Ambon, Ternate).",
-    "Auf Gen3-Aufnahmen teils kurze schwarze Antenne oder leicht verschwommener Heckbereich sichtbar."
+    "Linksverkehr im gesamten Archipel — zuverlässigstes Sofort-Kriterium gegen Philippinen (Rechtsverkehr) und Lateinamerika.",
+    "Überwiegend Gen3- und Gen4-Coverage (blaues, weißes, graues oder schwarzes Fahrzeug, meist ohne Dachgepäckträger); ca. 417 Kabupatens/Kota besitzen offizielle Street-View-Abdeckung.",
+    "Gen3 mit kurzer Antenne findet sich vor allem auf Java (besonders Ost-Java, da West-Java großflächig durch Gen4 überschrieben wurde) und sehr selten rund um Denpasar auf Bali.",
+    "Schwarze Gen3-Coverage kommt landesweit vor, ist aber auf Sulawesi besonders stark gehäuft.",
+    "Spezial-Autos & Glitches: Zentral-Kalimantan Moiré-Kamera-Glitch (2024), Ost-Bali weißer SUV mit schwarzen Balken & Holzbrett, Jagasatru (Bali) schwarzer Pickup mit Personen auf der Ladefläche, Lake Toba (Samosir) Google-Boat & häufig bedeckter Himmel.",
+    "Auf Papua & angrenzenden Inseln gibt es kaum/keine flächendeckende Coverage — nur sehr punktuelle Inseln (z. B. Jayapura, Sorong, Nabire, Merauke, Ambon, Ternate); Kalimantan, Aceh, Zentral-Sulawesi & Nord-Maluku sind dünner abgedeckt."
+  ],
+  "coverageGenerations": [
+    {
+      "title": "Gen 4 (2021–2025)",
+      "badge": "Dominant",
+      "detail": "Extrem dichte Abdeckung auf Java, Bali, Sumatra, Sulawesi, Kalimantan und Nusa Tenggara (weißes & graues Auto). Auf Nusa Tenggara lässt sich Trocken- (Jan–Jun) vs. Regenzeit (Jul–Dez) gezielt für Insel-Splits (2023–2025) nutzen."
+    },
+    {
+      "title": "Gen 3 Antenne (Java)",
+      "badge": "Ost-Java Fokus",
+      "detail": "Kurze Antenne im Gen3-Blur: fast ausschließlich auf Java (heute primär Ost-Java, da West-Java durch Gen4 überschrieben wurde) und sehr selten bei Denpasar (Bali)."
+    },
+    {
+      "title": "Schwarzes Gen 3 Auto",
+      "badge": "Sulawesi Fokus",
+      "detail": "Schwarzer Heck-/Car-Blur in Gen3 tritt zwar vereinzelt überall auf, ist aber ein starker Indikator für Sulawesi."
+    },
+    {
+      "title": "Moiré-Kamera-Glitch (2024)",
+      "badge": "Zentral-Kalimantan",
+      "detail": "Auffälliges Moiré-Raster/Muster im Kamerabild (2024er Aufnahmen) ist typisch für Zentral-Kalimantan."
+    },
+    {
+      "title": "Spezialfahrzeuge (Bali & Toba)",
+      "badge": "Niche Spotlight",
+      "detail": "Ost-Bali: weißer SUV mit schwarzen Dachträgern & Holzbrett. Jagasatru (Bali): schwarzer Pickup mit Männern auf der Ladefläche. Lake Toba (Samosir): Google Boat auf dem See & oft grauer/bedeckter Himmel."
+    },
+    {
+      "title": "Lücken & Dünne Regionen",
+      "badge": "Coverage-Grenzen",
+      "detail": "Keine reguläre Straßen-Coverage im Großteil Papuas; in Riau Islands nur 4 Inseln abgedeckt (Batam, Bintan, Karimun, Kundur — nicht Lingga/Natuna). Aceh, Nord-Maluku & Zentral-Sulawesi nur selektiv abgedeckt."
+    }
+  ],
+  "postalCodeZones": [
+    { "prefix": "1xxxx", "region": "DKI Jakarta, Depok, Tangerang, Bekasi, Bogor (Jabodetabek)", "islandGroup": "Java" },
+    { "prefix": "2xxxx", "region": "Nord-Sumatra: Aceh, Sumatera Utara, Sumatera Barat, Riau & Kepulauan Riau", "islandGroup": "Sumatra" },
+    { "prefix": "3xxxx", "region": "Süd-Sumatra: Jambi, Sumatera Selatan, Bangka-Belitung, Bengkulu & Lampung", "islandGroup": "Sumatra" },
+    { "prefix": "4xxxx", "region": "Banten & West-Java (Jawa Barat)", "islandGroup": "Java" },
+    { "prefix": "5xxxx", "region": "Zentral-Java (Jawa Tengah) & DI Yogyakarta", "islandGroup": "Java" },
+    { "prefix": "6xxxx", "region": "Ost-Java (Jawa Timur) & Insel Madura", "islandGroup": "Java" },
+    { "prefix": "7xxxx", "region": "Gesamt-Kalimantan (Barat, Tengah, Selatan, Timur, Utara)", "islandGroup": "Kalimantan" },
+    { "prefix": "8xxxx", "region": "Bali, Nusa Tenggara Barat (NTB) & Nusa Tenggara Timur (NTT)", "islandGroup": "Bali & Nusa Tenggara" },
+    { "prefix": "9xxxx", "region": "Gesamt-Sulawesi, Maluku, Maluku Utara & Papua", "islandGroup": "Sulawesi / Maluku / Papua" }
+  ],
+  "cardinalDirections": [
+    { "indonesian": "Utara", "german": "Norden", "english": "North", "note": "z. B. Sumatera Utara, Sulawesi Utara, Lombok Utara" },
+    { "indonesian": "Timur", "german": "Osten", "english": "East", "note": "z. B. Jawa Timur, Kalimantan Timur, Sumba Timur" },
+    { "indonesian": "Selatan", "german": "Süden", "english": "South", "note": "z. B. Sulawesi Selatan, Sumatera Selatan" },
+    { "indonesian": "Barat", "german": "Westen", "english": "West", "note": "z. B. Jawa Barat, Kalimantan Barat, Sumatera Barat" },
+    { "indonesian": "Tengah", "german": "Zentral / Mitte", "english": "Central", "note": "z. B. Jawa Tengah, Sulawesi Tengah, Kalimantan Tengah" },
+    { "indonesian": "Tenggara", "german": "Südosten", "english": "Southeast", "note": "z. B. Nusa Tenggara, Sulawesi Tenggara" },
+    { "indonesian": "Kab. / Kota", "german": "Landkreis / Kreisfreie Stadt", "english": "Regency / City", "note": "Wichtigste 2.-Ebenen-Angabe (417 abgedeckte Kabupatens)" },
+    { "indonesian": "Kec. / Desa / Kel.", "german": "Distrikt / Dorf / Stadtteil", "english": "District / Village", "note": "Steht fast immer direkt über oder unter dem Kabupaten-Namen" }
+  ],
+  "resourceLinks": [
+    {
+      "label": "Plonk It — Indonesia Guide (EN)",
+      "category": "guide",
+      "url": "https://www.plonkit.net/indonesia",
+      "note": "Standard-Basisguide für Indonesien (Steps 1–4)"
+    },
+    {
+      "label": "Plonk It — Indonesia Guide (DE)",
+      "category": "guide",
+      "url": "https://de.plonkit.net/indonesia",
+      "note": "Deutschsprachige Version des Plonk-It-Guides"
+    },
+    {
+      "label": "RMRG — Regionguess Indonesia Guide",
+      "category": "guide",
+      "url": "https://rmrg.me/indonesia/#",
+      "note": "Sehr detaillierter Community-Guide zu indonesischen Regional-Metas"
+    },
+    {
+      "label": "Google Slides — Indonesia Regionguess Deck",
+      "category": "doc",
+      "url": "https://docs.google.com/presentation/d/1eK_t3Yw6kpDqf81QvdasU8yuZYApe1kapqfHzxG85Iw/edit?slide=id.p#slide=id.p",
+      "note": "Umfangreiche Slide-Sammlung zu Regionen, Dächern & Infrastruktur"
+    },
+    {
+      "label": "Google Doc — Indonesia Regionguess Reference 1",
+      "category": "doc",
+      "url": "https://docs.google.com/document/d/1MOGq5HlvxqOZSlTsGVTurawStKt9dvRAMTYECHR54oM/edit?tab=t.0",
+      "note": "Community-Referenzdokument aus dem Regionguess-Slide-Deck"
+    },
+    {
+      "label": "Google Doc — Indonesia Regionguess Reference 2",
+      "category": "doc",
+      "url": "https://docs.google.com/document/d/1caSjrn_b5Hum2V1ZAFD9X42qiR6n4UtUbjh_2SKxFYE/edit?tab=t.0#heading=h.22n9zwkz3o3",
+      "note": "Ergänzendes Regionguess-Dokument (Vegetation, Dächer, Masten)"
+    },
+    {
+      "label": "YouTube — Indonesia Coaching mit Kodiak (Shawn Champagne)",
+      "category": "video",
+      "url": "https://www.youtube.com/watch?v=VqV8AMsVxMs&ab_channel=ShawnChampagne",
+      "note": "30-minütige Sumatra- & Indonesien-Masterclass (alle 30 Metas in diesem Atlas enthalten)"
+    },
+    {
+      "label": "YouTube — Smaguy VOD Indonesia Regionguess (FR)",
+      "category": "video",
+      "url": "https://www.youtube.com/watch?v=_KFrb5Ny3ec&t=2072s&ab_channel=SmaguyVODsetRediffusions",
+      "note": "Französischer Deep-Dive zu Indonesien-Metas (ab 34:32)"
+    },
+    {
+      "label": "YouTube — Brian of Nazareth Indonesia Guide (FR)",
+      "category": "video",
+      "url": "https://www.youtube.com/watch?v=NUL2mrEcBDQ&t=8s&ab_channel=BrianofNazareth",
+      "note": "Erklärvideo zu Regionen, Landschaften und Kabupatens"
+    },
+    {
+      "label": "Emily's Map Quiz — Indonesische Kabupatens",
+      "category": "quiz",
+      "url": "https://geo.emily.bz/map-quiz/indonesia",
+      "note": "Interaktives Drill-Quiz für alle 417 abgedeckten Kabupatens"
+    },
+    {
+      "label": "GeoGuessr Map — Kabupaten Practice Indonesia",
+      "category": "map",
+      "url": "https://www.geoguessr.com/maps/6181d5ef34994a0001f63105",
+      "note": "Trainingskarte mit Locations für Kabupatens & Kota"
+    },
+    {
+      "label": "GeoGuessr Map — Random Indonesia",
+      "category": "map",
+      "url": "https://www.geoguessr.com/maps/619086606e5572000185a1db",
+      "note": "Ausgewogene Zufalls-Übungskarte für Indonesien"
+    },
+    {
+      "label": "Plonk It Feedback-Formular",
+      "category": "community",
+      "url": "https://www.plonkit.net/feedback",
+      "note": "Community-Feedback zu neuen Indonesien-Metas"
+    }
   ],
   "licensePlateSystem": {
     "format": "1–2 Buchstaben (Region) + 1–4 Ziffern + 1–3 Buchstaben (Subregion/Typ)",
-    "colorNote": "Traditionell weiße Schrift auf SCHWARZEM Grund (mit zwei weißen Querstrichen/Kästchen) — seit 2022 schrittweise Umstellung auf schwarze Schrift auf WEISSEM Grund. Gelb = ÖPNV/LKW, Rot = Behörden.",
+    "colorNote": "Traditionell weiße Schrift auf SCHWARZEM Grund mit DREI weißen Textblöcken im Blur (Malaysia hat meist nur zwei!) — seit 2022 schrittweise Umstellung auf schwarze Schrift auf WEISSEM Grund. Gelb = ÖPNV/LKW, Rot = Behörden. Motorräder tragen in Indonesien IMMER auch vorne ein Kennzeichen!",
     "prefixes": [
       { "code": "B", "region": "DKI Jakarta, Depok, Tangerang, Bekasi (Jabodetabek)", "islandGroup": "Java", "provinceIds": ["ID-JK", "ID-JB", "ID-BT"] },
       { "code": "A", "region": "Banten (Serang, Cilegon, Pandeglang, Lebak)", "islandGroup": "Java", "provinceIds": ["ID-BT"] },
@@ -96,9 +245,10 @@
     ]
   },
   "generalTips": [
-    "Kabupaten-Namen sind der König von Indonesien: Achte auf `Kab.`, `Kec.`, `Desa`, `Kel.` auf Laden-, Schul-, Dorf- und Wahlplakaten.",
-    "Java vs. Außeninseln: Rote Tondächer + extrem hohe Bevölkerungsdichte + Reisterrassen = Java/Bali. Wellblechdächer + Stelzenhäuser + Ölpalmen = Sumatra, Kalimantan oder Sulawesi.",
-    "Östliches Nusa Tenggara (Sumba, Timor, Flores) ist deutlich trockener mit Savanne, Palmyrapalmen (Lontar) und offenen Hügeln.",
-    "Zigarettenwerbung (Djarum, Gudang Garam, Sampoerna) und Pertamina-Tankstellen mit Standortnummern sind landesweite Instant-Indonesien-Indikatoren."
+    "Sofort-ID vs. Malaysia: Linksverkehr + gelbe Mittellinien möglich (Malaysia immer rein weiß) + 3 weiße Blöcke auf schwarzen Kennzeichen (Malaysia 2) + Motorräder haben VORNE Kennzeichen + niederländisch geprägte Schreibweise ('televisi' statt malaysisch 'televisyen', 'apotek', 'kantor').",
+    "Kabupaten-Namen sind der König von Indonesien: 417 abgedeckte Kabupatens/Kota erscheinen auf Laden-, Schul-, Dorf- und Wahlplakaten (Kab., Kec., Desa, Kel.) sowie auf 5-stelligen Postleitzahlen (1xxxx Jakarta bis 9xxxx Sulawesi/Maluku/Papua).",
+    "Satellitenschüssel-Kompass: Satellitenschüsseln zeigen Richtung Äquator und speziell in Richtung zentrales West-Kalimantan — Richtung & Neigungswinkel verraten sofort Nord/Süd- und Ost/West-Position im Archipel!",
+    "Java vs. Außeninseln: Rote Tondächer + extrem hohe Bevölkerungsdichte + Reisterrassen = Java/Bali. Wellblechdächer + Stelzenhäuser + Ölpalmen = Sumatra, Kalimantan oder Sulawesi. Gelbe schräg zur Straße gestellte Kilometersteine mit Ausschnitt oben sind 100 % Indonesien.",
+    "Zigarettenwerbung (schwarz/rot, ~18.000 Rp, 'PERINGATAN' mit Warnbild), rot-weiße Wimpelketten und Pertamina-Tankstellen (1. Ziffer = Region 1–7) sind landesweite Sofort-Indikatoren."
   ]
 }

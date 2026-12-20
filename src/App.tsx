@@ -16,7 +16,7 @@ import { FilterDock } from './components/filters/FilterDock';
 import { BasemapSwitcher } from './components/map/BasemapSwitcher';
 import { SemanticZoomPill } from './components/map/SemanticZoomPill';
 import { MapContextMenu } from './components/map/MapContextMenu';
-import { CountryInfoDrawer } from './components/drawers/CountryInfoDrawer';
+import { CountryGuideView } from './components/guide/CountryGuideView';
 import { ClueDetailDrawer } from './components/drawers/ClueDetailDrawer';
 import { SpotCheckDrawer } from './components/drawers/SpotCheckDrawer';
 import { CompareModal } from './components/modals/CompareModal';
@@ -47,9 +47,9 @@ export default function App() {
 
   const favoriteClueIds = useUserStore((s) => s.favoriteClueIds);
   const appMode = useUiStore((s) => s.appMode);
-  const countryDrawerOpen = useUiStore((s) => s.countryDrawerOpen);
+  const countryGuideOpen = useUiStore((s) => s.countryGuideOpen);
   const spotCheckOpen = useUiStore((s) => s.spotCheckOpen);
-  const setCountryDrawerOpen = useUiStore((s) => s.setCountryDrawerOpen);
+  const setCountryGuideOpen = useUiStore((s) => s.setCountryGuideOpen);
   const setSpotCheckOpen = useUiStore((s) => s.setSpotCheckOpen);
   const toastMessage = useUiStore((s) => s.toastMessage);
 
@@ -74,7 +74,7 @@ export default function App() {
       hint?: { provinceId?: string; kabupatenId?: string },
     ) => {
       if (!dataset) return;
-      setCountryDrawerOpen(false);
+      setCountryGuideOpen(false);
       setSpotCheckOpen(true);
       setSpotCheckPickMode(false);
       setSpotCheckCoords(coords);
@@ -86,7 +86,7 @@ export default function App() {
         setSpotLoading(false);
       }
     },
-    [dataset, setCountryDrawerOpen, setSpotCheckOpen, setSpotCheckPickMode, setSpotCheckCoords],
+    [dataset, setCountryGuideOpen, setSpotCheckOpen, setSpotCheckPickMode, setSpotCheckCoords],
   );
 
   // Global keyboard shortcuts
@@ -107,17 +107,18 @@ export default function App() {
       if (e.key === 'Escape') {
         const ui = useUiStore.getState();
         const ms = useMapStore.getState();
-        if (ms.contextMenu) return ms.setContextMenu(null);
         if (ui.lightbox) return ui.openLightbox(null);
+        if (ui.compareModalOpen) return ui.setCompareModalOpen(false);
         if (ui.searchModalOpen) return ui.setSearchModalOpen(false);
         if (ui.tileSettingsOpen) return ui.setTileSettingsOpen(false);
-        if (ui.compareModalOpen) return ui.setCompareModalOpen(false);
+        if (ui.countryGuideOpen) return ui.setCountryGuideOpen(false);
+        if (ms.contextMenu) return ms.setContextMenu(null);
         if (ms.spotCheckPickMode) return ms.setSpotCheckPickMode(false);
         ms.selectClue(null);
         return;
       }
 
-      if (isInput) return;
+      if (isInput || useUiStore.getState().countryGuideOpen) return;
 
       const k = e.key.toLowerCase();
       if (k === 's') {
@@ -205,7 +206,7 @@ export default function App() {
   const handleResetNorth = () =>
     mapInstanceRef.current?.easeTo({ bearing: 0, pitch: 0, duration: 500 });
 
-  const leftDrawerOpen = countryDrawerOpen || spotCheckOpen;
+  const leftDrawerOpen = spotCheckOpen || countryGuideOpen;
 
   return (
     <main className="relative h-screen w-screen overflow-hidden bg-slate-950 select-none">
@@ -226,7 +227,7 @@ export default function App() {
         kabupatenCount={dataset.adminIndex.kabupatenCount}
       />
 
-      {/* Floating Filter Dock (Explore Mode only, hidden while left drawer is open) */}
+      {/* Floating Filter Dock (Explore Mode only, hidden while left drawer or guide is open) */}
       {appMode === 'explore' && !leftDrawerOpen && (
         <div
           className={`pointer-events-none fixed left-3 top-[4.5rem] z-20 transition-all ${
@@ -240,8 +241,10 @@ export default function App() {
         </div>
       )}
 
-      {/* Left Slide-Overs: Country Info OR Post-Game Spot-Check */}
-      <CountryInfoDrawer dataset={dataset} />
+      {/* Fullscreen Country Guide (Plonk-It-Style — Map stays mounted underneath!) */}
+      <CountryGuideView dataset={dataset} />
+
+      {/* Left Slide-Over: Post-Game Spot-Check */}
       <SpotCheckDrawer
         dataset={dataset}
         result={spotResult}

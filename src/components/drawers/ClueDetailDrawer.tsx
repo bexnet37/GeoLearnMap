@@ -5,6 +5,8 @@ import {
   ExternalLink,
   GitCompareArrows,
   Globe2,
+  Layers,
+  Link2,
   MapPin,
   NotebookPen,
   Sparkles,
@@ -16,7 +18,7 @@ import { useMapStore } from '../../store/useMapStore';
 import { useUiStore } from '../../store/useUiStore';
 import { useUserStore } from '../../store/useUserStore';
 import { CategoryBadge, ImportanceBadge } from '../common/CategoryBadge';
-import { ClueImageCard } from '../common/ClueVisualFallback';
+import { ClueImageGallery } from '../common/ClueVisualFallback';
 import { IndonesiaMiniMap } from '../common/IndonesiaMiniMap';
 
 interface ClueDetailDrawerProps {
@@ -27,6 +29,7 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
   const selectedClueId = useMapStore((s) => s.selectedClueId);
   const selectClue = useMapStore((s) => s.selectClue);
   const appMode = useUiStore((s) => s.appMode);
+  const countryGuideOpen = useUiStore((s) => s.countryGuideOpen);
   const openLightbox = useUiStore((s) => s.openLightbox);
   const openCompareWithClue = useUiStore((s) => s.openCompareWithClue);
 
@@ -39,7 +42,7 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
     setClueNote,
   } = useUserStore();
 
-  if (appMode === 'quiz' || !selectedClueId) return null;
+  if (appMode === 'quiz' || countryGuideOpen || !selectedClueId) return null;
   const clue = clues.find((c) => c.id === selectedClueId);
   if (!clue) return null;
 
@@ -50,7 +53,7 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
   return (
     <aside
       id="clue-detail-drawer"
-      className="glass-panel-strong animate-slide-right pointer-events-auto fixed bottom-14 right-3 top-16 z-30 flex w-[calc(100vw-1.5rem)] max-w-[384px] flex-col overflow-hidden rounded-2xl"
+      className="glass-panel-strong animate-slide-right pointer-events-auto fixed bottom-14 right-3 top-16 z-30 flex w-[calc(100vw-1.5rem)] max-w-[396px] flex-col overflow-hidden rounded-2xl"
     >
       {/* Top Bar */}
       <div className="flex items-start justify-between gap-3 border-b border-white/10 p-4">
@@ -94,27 +97,25 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
       <div className="flex-1 space-y-3.5 overflow-y-auto p-4 text-xs">
         {/* Image Gallery */}
         {clue.images.length > 0 && (
-          <div className="space-y-2">
-            {clue.images.map((img, i) => (
-              <ClueImageCard
-                key={i}
-                image={img}
-                category={clue.category}
-                title={clue.title}
-                heightClass="h-40"
-                onZoom={() =>
-                  openLightbox({
-                    image: img,
-                    title: clue.title,
-                    regionLabel: clue.regionLabel,
-                  })
-                }
-              />
-            ))}
-          </div>
+          <ClueImageGallery
+            key={clue.id}
+            images={clue.images}
+            category={clue.category}
+            title={clue.title}
+            heightClass="h-44"
+            onOpenLightbox={(i) =>
+              openLightbox({
+                image: clue.images[i],
+                images: clue.images,
+                initialIndex: i,
+                title: clue.title,
+                regionLabel: clue.regionLabel,
+              })
+            }
+          />
         )}
 
-        {/* Real-Boundary Distribution Mini-Map (as sketched!) */}
+        {/* Real-Boundary Distribution Mini-Map */}
         <IndonesiaMiniMap clue={clue} heightClass="h-28" />
 
         {/* Quick Action Row */}
@@ -160,7 +161,28 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
           {clue.summary}
         </div>
 
-        {/* Rich Background: Why does this exist here? */}
+        {/* Structured Sub-Points */}
+        {clue.subPoints && clue.subPoints.length > 0 && (
+          <div className="rounded-xl border border-violet-400/20 bg-violet-500/6 p-3">
+            <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+              <Layers className="h-3.5 w-3.5" />
+              Detail-Varianten & Regionale Splits
+            </div>
+            <div className="space-y-2">
+              {clue.subPoints.map((sp, i) => (
+                <div
+                  key={i}
+                  className="rounded-lg border border-white/8 bg-slate-950/45 p-2.5"
+                >
+                  <div className="font-semibold text-white">{sp.title}</div>
+                  <p className="mt-0.5 leading-relaxed text-slate-300">{sp.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Rich Background */}
         {clue.background && (
           <div className="rounded-xl border border-sky-400/20 bg-sky-500/6 p-3">
             <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
@@ -189,7 +211,31 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
           </div>
         )}
 
-        {/* Global Context / Other GeoGuessr Countries */}
+        {/* Reference Links (Street View spots, Guides, Quizzes) */}
+        {clue.referenceLinks && clue.referenceLinks.length > 0 && (
+          <div className="rounded-xl border border-sky-400/25 bg-sky-500/8 p-3">
+            <div className="mb-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-sky-300">
+              <Link2 className="h-3.5 w-3.5" />
+              Verknüpfte Street-View-Spots & Quellen ({clue.referenceLinks.length})
+            </div>
+            <div className="space-y-1.5">
+              {clue.referenceLinks.map((lnk, i) => (
+                <a
+                  key={lnk.url + i}
+                  href={lnk.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-sky-400/20 bg-slate-950/60 px-2.5 py-2 text-[11px] font-medium text-sky-200 transition hover:border-sky-400/50 hover:bg-sky-500/15 hover:text-white"
+                >
+                  <span className="truncate">{lnk.label}</span>
+                  <ExternalLink className="h-3.5 w-3.5 shrink-0 text-sky-400" />
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Global Context */}
         {clue.globalContext && (
           <div className="rounded-xl border border-white/10 bg-slate-900/65 p-3">
             <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-300">
@@ -203,7 +249,7 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
         {/* Exceptions */}
         {clue.exceptions && (
           <div className="rounded-xl border border-amber-400/25 bg-amber-500/8 p-3">
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
+            <div className="mb-1.5 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-amber-300">
               <AlertTriangle className="h-3.5 w-3.5" />
               Ausnahmen & Verwechslungsgefahr
             </div>
@@ -228,16 +274,21 @@ export function ClueDetailDrawer({ clues }: ClueDetailDrawerProps) {
           />
         </div>
 
-        {/* Tags */}
-        <div className="flex flex-wrap items-center gap-1.5 pb-1">
-          {clue.tags.map((tag) => (
-            <span
-              key={tag}
-              className="rounded-md bg-white/5 px-2 py-0.5 text-[10px] text-slate-400"
-            >
-              #{tag}
-            </span>
-          ))}
+        {/* Source & Tags */}
+        <div className="space-y-1.5 pb-1">
+          {clue.sourceRef && (
+            <div className="text-[10px] text-slate-500">Quelle: {clue.sourceRef}</div>
+          )}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {clue.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md bg-white/5 px-2 py-0.5 text-[10px] text-slate-400"
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
