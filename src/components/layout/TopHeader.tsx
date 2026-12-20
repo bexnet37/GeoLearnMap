@@ -4,9 +4,11 @@ import {
   GitCompareArrows,
   Map as MapIcon,
   Search,
+  Target,
   Trophy,
 } from 'lucide-react';
 import type { CountryMeta } from '../../types/country';
+import { useMapStore } from '../../store/useMapStore';
 import { useQuizStore } from '../../store/useQuizStore';
 import { useUiStore } from '../../store/useUiStore';
 
@@ -26,22 +28,25 @@ export function TopHeader({
   const {
     appMode,
     countryDrawerOpen,
+    spotCheckOpen,
     compareSlots,
     setAppMode,
     setCountryDrawerOpen,
+    setSpotCheckOpen,
     setSearchModalOpen,
     setCompareModalOpen,
   } = useUiStore();
 
+  const setSpotCheckPickMode = useMapStore((s) => s.setSpotCheckPickMode);
   const resetToSetup = useQuizStore((s) => s.resetToSetup);
   const filledCompareSlots = compareSlots.filter(Boolean).length;
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-2 p-3">
       {/* Left Cluster: Brand + Country Info Trigger */}
-      <div className="pointer-events-auto flex items-center gap-2">
-        <div className="glass-panel flex items-center gap-2.5 rounded-2xl px-3.5 py-2">
-          <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+      <div className="pointer-events-auto flex items-center gap-2 shrink-0">
+        <div className="glass-panel flex items-center gap-2.5 whitespace-nowrap rounded-2xl px-3.5 py-2">
+          <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-400/30 bg-emerald-500/20 text-emerald-300">
             <Compass className="h-4 w-4" />
           </div>
           <div className="leading-tight">
@@ -49,7 +54,7 @@ export function TopHeader({
               GeoMeta Atlas
             </h1>
             <p className="hidden text-[10px] text-slate-400 sm:block">
-              Semantic GeoGuessr Atlas
+              Alpha 1.1 · Semantic Atlas
             </p>
           </div>
         </div>
@@ -57,8 +62,15 @@ export function TopHeader({
         <button
           id="btn-country-drawer"
           type="button"
-          onClick={() => setCountryDrawerOpen(!countryDrawerOpen)}
-          className={`glass-panel flex items-center gap-2 rounded-2xl px-3 py-2 text-xs transition cursor-pointer ${
+          onClick={() => {
+            const next = !countryDrawerOpen;
+            setCountryDrawerOpen(next);
+            if (next) {
+              setSpotCheckOpen(false);
+              setSpotCheckPickMode(false);
+            }
+          }}
+          className={`glass-panel flex items-center gap-2 whitespace-nowrap rounded-2xl px-3 py-2 text-xs transition cursor-pointer ${
             countryDrawerOpen
               ? 'border-emerald-400/50 bg-emerald-950/70 text-emerald-100'
               : 'text-slate-100 hover:border-white/25 hover:bg-slate-900/90'
@@ -83,7 +95,7 @@ export function TopHeader({
       </div>
 
       {/* Center Cluster: Global Quick Search */}
-      <div className="pointer-events-auto hidden flex-1 justify-center lg:flex">
+      <div className="pointer-events-auto hidden flex-1 justify-center xl:flex">
         <button
           id="btn-global-search"
           type="button"
@@ -92,7 +104,7 @@ export function TopHeader({
         >
           <span className="flex items-center gap-2 truncate">
             <Search className="h-3.5 w-3.5 text-slate-400" />
-            <span>Suche Clues, Provinzen, Kabupatens oder Kennzeichen (z. B. DK, Sumba)...</span>
+            <span>Suche Clues, Provinzen, Kabupatens oder Kennzeichen (DK, Sumba)...</span>
           </span>
           <kbd className="rounded-md border border-white/15 bg-white/5 px-1.5 py-0.5 font-mono-tech text-[10px] text-slate-300">
             ⌘K
@@ -100,12 +112,12 @@ export function TopHeader({
         </button>
       </div>
 
-      {/* Right Cluster: Mobile Search + Mode Switcher + Compare */}
+      {/* Right Cluster: Search (compact) + Mode Switcher + Spot-Check + Compare */}
       <div className="pointer-events-auto flex items-center gap-2">
         <button
           type="button"
           onClick={() => setSearchModalOpen(true)}
-          className="glass-panel flex h-9 w-9 items-center justify-center rounded-xl text-slate-300 hover:text-white lg:hidden cursor-pointer"
+          className="glass-panel flex h-9 w-9 items-center justify-center rounded-xl text-slate-300 hover:text-white xl:hidden cursor-pointer"
           aria-label="Suche öffnen"
         >
           <Search className="h-4 w-4" />
@@ -131,6 +143,9 @@ export function TopHeader({
             type="button"
             onClick={() => {
               setAppMode('quiz');
+              setCountryDrawerOpen(false);
+              setSpotCheckOpen(false);
+              setSpotCheckPickMode(false);
               resetToSetup();
             }}
             className={`flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition cursor-pointer ${
@@ -144,6 +159,32 @@ export function TopHeader({
           </button>
         </div>
 
+        {/* Post-Game Spot-Check Button */}
+        <button
+          id="btn-spot-check"
+          type="button"
+          onClick={() => {
+            setAppMode('explore');
+            const next = !spotCheckOpen;
+            setSpotCheckOpen(next);
+            if (next) {
+              setCountryDrawerOpen(false);
+              setSpotCheckPickMode(true);
+            } else {
+              setSpotCheckPickMode(false);
+            }
+          }}
+          className={`glass-panel flex items-center gap-1.5 whitespace-nowrap rounded-2xl px-3 py-2 text-xs font-medium transition cursor-pointer ${
+            spotCheckOpen
+              ? 'border-rose-400/50 bg-rose-950/75 text-rose-100'
+              : 'text-slate-200 hover:border-rose-400/40 hover:text-white'
+          }`}
+          title="Post-Game Spot-Check: Analysiere eine beliebige Location (oder Rechtsklick auf Karte)"
+        >
+          <Target className="h-3.5 w-3.5 text-rose-400" />
+          <span className="hidden sm:inline">Spot-Check</span>
+        </button>
+
         {/* Compare View Button */}
         <button
           id="btn-compare-modal"
@@ -153,7 +194,7 @@ export function TopHeader({
           title="Vergleichs-Modus öffnen (2 Clues/Regionen nebeneinander)"
         >
           <GitCompareArrows className="h-3.5 w-3.5 text-cyan-300" />
-          <span className="hidden sm:inline">Vergleich</span>
+          <span className="hidden md:inline">Vergleich</span>
           <span className="rounded-full bg-cyan-500/20 px-1.5 py-0.5 font-mono-tech text-[10px] text-cyan-200">
             {filledCompareSlots}/2
           </span>

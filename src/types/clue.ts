@@ -10,6 +10,35 @@ export type ClueCategory =
 
 export type ClueImportance = 'must-know' | 'pro' | 'niche';
 
+export type ClueScope = 'local' | 'regional' | 'national';
+
+export type ClueIconVariant =
+  | 'savanna'
+  | 'oil-palm'
+  | 'rice-terraces'
+  | 'volcano'
+  | 'red-soil'
+  | 'lontar-palm'
+  | 'clay-roof'
+  | 'minangkabau'
+  | 'bali-temple'
+  | 'toraja'
+  | 'stilt-house'
+  | 'sulawesi-house'
+  | 'bollard'
+  | 'bollard-yellow'
+  | 'pln-concrete'
+  | 'pln-metal'
+  | 'road-markings'
+  | 'kab-sign'
+  | 'banner'
+  | 'pertamina'
+  | 'license-plate'
+  | 'warung'
+  | 'aksara-script'
+  | 'google-car'
+  | 'papua-cluster';
+
 export interface ClueImage {
   url: string;
   caption: string;
@@ -46,9 +75,13 @@ export interface Clue {
   id: string;
   countryIso: string;
   title: string;
+  shortLabel: string;
   subtitle?: string;
+  technicalName?: string;
   category: ClueCategory;
   importance: ClueImportance;
+  scope: ClueScope;
+  iconVariant: ClueIconVariant;
   minZoom: number;
   maxZoom?: number;
   geometry: ClueGeometry;
@@ -59,6 +92,8 @@ export interface Clue {
   provinceIds?: string[];
   kabupatenIds?: string[];
   summary: string;
+  background?: string;
+  globalContext?: string;
   proTips: string[];
   exceptions?: string;
   tags: string[];

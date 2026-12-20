@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import type { ClueImage } from '../types/clue';
+import type { Clue, ClueImage } from '../types/clue';
 
 export type AppMode = 'explore' | 'quiz';
 
@@ -13,6 +13,7 @@ interface UiStoreState {
   appMode: AppMode;
   countryDrawerOpen: boolean;
   countryDrawerTab: 'overview' | 'plates' | 'provinces' | 'kabupatens';
+  spotCheckOpen: boolean;
   filterDockCollapsed: boolean;
   searchModalOpen: boolean;
   tileSettingsOpen: boolean;
@@ -24,12 +25,13 @@ interface UiStoreState {
   setAppMode: (mode: AppMode) => void;
   setCountryDrawerOpen: (open: boolean) => void;
   openCountryDrawerTab: (tab: 'overview' | 'plates' | 'provinces' | 'kabupatens') => void;
+  setSpotCheckOpen: (open: boolean) => void;
   toggleFilterDock: () => void;
   setSearchModalOpen: (open: boolean) => void;
   setTileSettingsOpen: (open: boolean) => void;
   setCompareModalOpen: (open: boolean) => void;
   setCompareSlot: (slotIndex: 0 | 1, clueId: string | null) => void;
-  addToCompare: (clueId: string) => void;
+  openCompareWithClue: (clueId: string, allClues: Clue[]) => void;
   openLightbox: (payload: LightboxPayload | null) => void;
   showToast: (msg: string) => void;
 }
@@ -40,6 +42,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   appMode: 'explore',
   countryDrawerOpen: false,
   countryDrawerTab: 'overview',
+  spotCheckOpen: false,
   filterDockCollapsed: false,
   searchModalOpen: false,
   tileSettingsOpen: false,
@@ -51,6 +54,7 @@ export const useUiStore = create<UiStoreState>((set) => ({
   setAppMode: (mode) => set({ appMode: mode }),
   setCountryDrawerOpen: (open) => set({ countryDrawerOpen: open }),
   openCountryDrawerTab: (tab) => set({ countryDrawerOpen: true, countryDrawerTab: tab }),
+  setSpotCheckOpen: (open) => set({ spotCheckOpen: open }),
   toggleFilterDock: () => set((s) => ({ filterDockCollapsed: !s.filterDockCollapsed })),
   setSearchModalOpen: (open) => set({ searchModalOpen: open }),
   setTileSettingsOpen: (open) => set({ tileSettingsOpen: open }),
@@ -63,15 +67,18 @@ export const useUiStore = create<UiStoreState>((set) => ({
       return { compareSlots: next };
     }),
 
-  addToCompare: (clueId) =>
-    set((s) => {
-      const [a, b] = s.compareSlots;
-      if (a === clueId || b === clueId) {
-        return { compareModalOpen: true };
-      }
-      if (!a) return { compareSlots: [clueId, b], compareModalOpen: true };
-      if (!b) return { compareSlots: [a, clueId], compareModalOpen: true };
-      return { compareSlots: [a, clueId], compareModalOpen: true };
+  openCompareWithClue: (clueId, allClues) =>
+    set(() => {
+      const source = allClues.find((c) => c.id === clueId);
+      // Automatically pair with a tactical partner from the SAME category!
+      const sameCategoryPartner = source
+        ? allClues.find((c) => c.category === source.category && c.id !== source.id)
+        : undefined;
+      const fallbackPartner = allClues.find((c) => c.id !== clueId);
+      return {
+        compareSlots: [clueId, sameCategoryPartner?.id || fallbackPartner?.id || null],
+        compareModalOpen: true,
+      };
     }),
 
   openLightbox: (payload) => set({ lightbox: payload }),
@@ -81,6 +88,6 @@ export const useUiStore = create<UiStoreState>((set) => ({
     set({ toastMessage: msg });
     toastTimer = setTimeout(() => {
       set({ toastMessage: null });
-    }, 3200);
+    }, 3400);
   },
 }));

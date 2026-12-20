@@ -460,7 +460,7 @@ export function ChampionTrainer({ dataset }: ChampionTrainerProps) {
     : undefined;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-16 z-30 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 top-[4.5rem] z-30 flex justify-center px-3">
       <div
         id="quiz-active-hud"
         className="glass-panel-strong pointer-events-auto w-full max-w-xl rounded-2xl p-3.5 text-xs text-slate-100"

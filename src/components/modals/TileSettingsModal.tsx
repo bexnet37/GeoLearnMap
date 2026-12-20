@@ -1,6 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { RotateCcw, Server, X } from 'lucide-react';
-import { DEFAULT_SV_TILE_URL, useMapStore } from '../../store/useMapStore';
+import {
+  resolveSvTileUrl,
+  SV_TILE_URL_ALL,
+  SV_TILE_URL_OFFICIAL,
+  useMapStore,
+} from '../../store/useMapStore';
 import { useUiStore } from '../../store/useUiStore';
 
 export function TileSettingsModal() {
@@ -8,11 +13,18 @@ export function TileSettingsModal() {
   const setOpen = useUiStore((s) => s.setTileSettingsOpen);
   const showToast = useUiStore((s) => s.showToast);
 
-  const svTileUrl = useMapStore((s) => s.svTileUrl);
+  const svCoverageMode = useMapStore((s) => s.svCoverageMode);
+  const customSvTileUrl = useMapStore((s) => s.customSvTileUrl);
   const tileHealth = useMapStore((s) => s.tileHealth);
-  const setSvTileUrl = useMapStore((s) => s.setSvTileUrl);
+  const setCustomSvTileUrl = useMapStore((s) => s.setCustomSvTileUrl);
+  const setSvCoverageMode = useMapStore((s) => s.setSvCoverageMode);
 
-  const [draftUrl, setDraftUrl] = useState(svTileUrl);
+  const currentResolved = resolveSvTileUrl(svCoverageMode, customSvTileUrl);
+  const [draftUrl, setDraftUrl] = useState(currentResolved);
+
+  useEffect(() => {
+    if (open) setDraftUrl(resolveSvTileUrl(svCoverageMode, customSvTileUrl));
+  }, [open, svCoverageMode, customSvTileUrl]);
 
   if (!open) return null;
 
@@ -43,10 +55,10 @@ export function TileSettingsModal() {
 
         <div className="mt-4 space-y-3">
           <p className="leading-relaxed text-slate-400">
-            Standardmäßig lädt GeoMeta Atlas die offiziellen Google Street View Coverage Tiles direkt.
-            Falls dein Browser, AdBlocker oder Firmennetzwerk die Domain blockiert, kannst du hier eine
-            alternative URL oder den im Docker-Nginx eingebauten Proxy (
-            <code className="font-mono-tech text-sky-300">/tiles/sv/{'{z}/{x}/{y}'}</code>) wählen.
+            Standardmäßig nutzt GeoMeta Atlas die offizielle <b className="text-slate-200">Official-Only</b>{' '}
+            Google-Coverage (<code className="font-mono-tech text-sky-300">cc=1e2</code>, blendet
+            inoffizielle Photospheres/Ari aus). Bei Blockierung kannst du hier eine eigene URL oder den
+            Docker-Nginx-Proxy (<code className="font-mono-tech text-sky-300">/tiles/sv/{'{z}/{x}/{y}'}</code>) wählen.
           </p>
 
           <div>
@@ -64,11 +76,24 @@ export function TileSettingsModal() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setDraftUrl(DEFAULT_SV_TILE_URL)}
-              className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer"
+              onClick={() => {
+                setSvCoverageMode('official');
+                setDraftUrl(SV_TILE_URL_OFFICIAL);
+              }}
+              className="inline-flex items-center gap-1 rounded-lg border border-emerald-400/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-200 hover:bg-emerald-500/20 cursor-pointer"
             >
               <RotateCcw className="h-3 w-3" />
-              Google Direkt-URL
+              Nur Official (1e2)
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setSvCoverageMode('all');
+                setDraftUrl(SV_TILE_URL_ALL);
+              }}
+              className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-white/10 cursor-pointer"
+            >
+              Official + Photospheres
             </button>
             <button
               type="button"
@@ -97,7 +122,13 @@ export function TileSettingsModal() {
           <button
             type="button"
             onClick={() => {
-              setSvTileUrl(draftUrl);
+              if (draftUrl === SV_TILE_URL_OFFICIAL) {
+                setSvCoverageMode('official');
+              } else if (draftUrl === SV_TILE_URL_ALL) {
+                setSvCoverageMode('all');
+              } else {
+                setCustomSvTileUrl(draftUrl);
+              }
               showToast('Street-View-Tile-Quelle aktualisiert');
               setOpen(false);
             }}

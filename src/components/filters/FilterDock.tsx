@@ -1,12 +1,14 @@
 import {
   ChevronUp,
   Filter,
-  Hexagon,
   MapPin,
+  Shield,
   Sparkles,
   Star,
+  X,
 } from 'lucide-react';
 import { CATEGORIES } from '../../data/categories';
+import type { AdminFeatureProperties } from '../../types/admin';
 import type { Clue, ClueImportance } from '../../types/clue';
 import { useMapStore } from '../../store/useMapStore';
 import { useUiStore } from '../../store/useUiStore';
@@ -15,27 +17,29 @@ import { CategoryIcon } from '../common/CategoryBadge';
 
 interface FilterDockProps {
   clues: Clue[];
+  provinces: AdminFeatureProperties[];
 }
 
-export function FilterDock({ clues }: FilterDockProps) {
+export function FilterDock({ clues, provinces }: FilterDockProps) {
   const {
     activeCategories,
     importanceFilter,
+    selectedProvinceFilter,
     onlyFavorites,
     showProvinces,
     showKabupatens,
-    showMetaPolygons,
-    showMetaPins,
+    showClueIcons,
     enforceSemanticZoom,
     toggleCategory,
     setAllCategories,
     setImportanceFilter,
+    setSelectedProvinceFilter,
     toggleOnlyFavorites,
     toggleProvinces,
     toggleKabupatens,
-    toggleMetaPolygons,
-    toggleMetaPins,
+    toggleClueIcons,
     toggleSemanticZoom,
+    requestFlyTo,
   } = useMapStore();
 
   const favoriteCount = useUserStore((s) => s.favoriteClueIds.length);
@@ -112,7 +116,7 @@ export function FilterDock({ clues }: FilterDockProps) {
         </button>
       </div>
 
-      {/* Row 2: Admin & GeoMeta Layer Toggles + Importance */}
+      {/* Row 2: Admin Layer Toggles + Province Filter + Importance */}
       <div className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-white/10 pt-2">
         <span className="mr-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-400">
           Layer:
@@ -148,31 +152,57 @@ export function FilterDock({ clues }: FilterDockProps) {
 
         <button
           type="button"
-          onClick={toggleMetaPolygons}
+          onClick={toggleClueIcons}
           className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition cursor-pointer ${
-            showMetaPolygons
+            showClueIcons
               ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
               : 'border-white/10 bg-slate-900/50 text-slate-400 hover:text-slate-200'
           }`}
-        >
-          <Hexagon className="h-3 w-3" />
-          Polygone
-        </button>
-
-        <button
-          type="button"
-          onClick={toggleMetaPins}
-          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 text-[11px] font-medium transition cursor-pointer ${
-            showMetaPins
-              ? 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200'
-              : 'border-white/10 bg-slate-900/50 text-slate-400 hover:text-slate-200'
-          }`}
+          title="Illustrierte Meta-Icons auf der Karte ein-/ausblenden"
         >
           <MapPin className="h-3 w-3" />
-          Pins
+          Icons
         </button>
 
-        <span className="mx-1 hidden h-4 w-px bg-white/10 sm:inline-block" />
+        <span className="mx-0.5 hidden h-4 w-px bg-white/10 sm:inline-block" />
+
+        {/* Province / State Filter */}
+        <div className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900/75 px-2 py-0.5">
+          <Shield className="h-3 w-3 text-sky-400 shrink-0" />
+          <select
+            id="select-province-filter"
+            value={selectedProvinceFilter || ''}
+            onChange={(e) => {
+              const pid = e.target.value || null;
+              setSelectedProvinceFilter(pid);
+              if (pid) {
+                const prov = provinces.find((p) => p.id === pid);
+                if (prov) requestFlyTo({ bbox: prov.bbox });
+              }
+            }}
+            className="max-w-[140px] bg-transparent py-0.5 text-[11px] text-slate-200 focus:outline-none cursor-pointer"
+            title="Clues nach Provinz filtern"
+          >
+            <option value="" className="bg-slate-900 text-slate-200">
+              Alle Provinzen
+            </option>
+            {provinces.map((p) => (
+              <option key={p.id} value={p.id} className="bg-slate-900 text-slate-200">
+                {p.name}
+              </option>
+            ))}
+          </select>
+          {selectedProvinceFilter && (
+            <button
+              type="button"
+              onClick={() => setSelectedProvinceFilter(null)}
+              className="rounded p-0.5 text-slate-400 hover:bg-white/10 hover:text-white cursor-pointer"
+              title="Provinz-Filter zurücksetzen"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          )}
+        </div>
 
         {/* Importance selector */}
         <div className="flex items-center rounded-lg border border-white/10 bg-slate-900/60 p-0.5">
@@ -201,7 +231,7 @@ export function FilterDock({ clues }: FilterDockProps) {
               ? 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200'
               : 'border-white/10 bg-slate-900/50 text-slate-400 hover:text-slate-200'
           }`}
-          title="Semantic Zoom: Blendet Detail-Clues abhängig vom Zoom-Level ein"
+          title="Semantic Zoom: Zeigt rausgezoomt nur Must-Know-Icons und blendet beim Reinzoomen Pro-/Niche-Icons ein"
         >
           <Sparkles className="h-3 w-3" />
           <span>{enforceSemanticZoom ? 'Semantic Zoom' : 'Alle Zooms'}</span>

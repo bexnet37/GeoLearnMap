@@ -1,8 +1,6 @@
 import type { StyleSpecification } from 'maplibre-gl';
 import type { AdminIndex } from '../types/admin';
-import type { Clue } from '../types/clue';
 import type { WorldCountryEntry } from '../types/country';
-import { CATEGORY_MAP } from '../data/categories';
 import { DEFAULT_SV_TILE_URL } from '../store/useMapStore';
 
 export const OPENFREEMAP_LIBERTY_URL = 'https://tiles.openfreemap.org/styles/liberty';
@@ -17,10 +15,6 @@ export const ESRI_HYBRID_LABELS_TILES = [
 
 export const ESRI_STREET_FALLBACK_TILES = [
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
-];
-
-export const ESRI_DARK_CANVAS_TILES = [
-  'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}',
 ];
 
 export const AWS_TERRARIUM_TILES = [
@@ -38,14 +32,16 @@ export const LAYER_IDS = {
   PROVINCES_LINE: 'geometa-provinces-line',
   KABUPATENS_FILL: 'geometa-kabupatens-fill',
   KABUPATENS_LINE: 'geometa-kabupatens-line',
-  META_POLY_FILL: 'geometa-meta-poly-fill',
-  META_POLY_LINE: 'geometa-meta-poly-line',
+  // On-demand exact real-boundary distribution highlight (shown ONLY when a Clue is selected!)
+  CLUE_DIST_PROV_FILL: 'geometa-clue-dist-prov-fill',
+  CLUE_DIST_PROV_LINE: 'geometa-clue-dist-prov-line',
+  CLUE_DIST_KAB_FILL: 'geometa-clue-dist-kab-fill',
+  CLUE_DIST_KAB_LINE: 'geometa-clue-dist-kab-line',
   HYBRID_LABELS: 'geometa-hybrid-labels',
   PROVINCES_LABEL: 'geometa-provinces-label',
   KABUPATENS_LABEL: 'geometa-kabupatens-label',
-  META_PIN_HALO: 'geometa-meta-pin-halo',
-  META_PIN_CIRCLE: 'geometa-meta-pin-circle',
-  META_PIN_LABEL: 'geometa-meta-pin-label',
+  SPOT_CHECK_HALO: 'geometa-spot-check-halo',
+  SPOT_CHECK_PIN: 'geometa-spot-check-pin',
   QUIZ_LINE: 'geometa-quiz-line',
   QUIZ_POINTS: 'geometa-quiz-points',
 } as const;
@@ -61,8 +57,7 @@ export const SOURCE_IDS = {
   PROVINCES_LABELS: 'geometa-provinces-labels-src',
   KABUPATENS: 'geometa-kabupatens-src',
   KABUPATENS_LABELS: 'geometa-kabupatens-labels-src',
-  META_POLYGONS: 'geometa-meta-polygons-src',
-  META_PINS: 'geometa-meta-pins-src',
+  SPOT_CHECK: 'geometa-spot-check-src',
   QUIZ_FEEDBACK: 'geometa-quiz-feedback-src',
 } as const;
 
@@ -115,59 +110,6 @@ export function buildAdminLabelGeoJson(
   };
 }
 
-export function buildClueGeoJsonCollections(clues: Clue[], selectedClueId: string | null) {
-  const polygonFeatures: GeoJSON.Feature[] = [];
-  const pinFeatures: GeoJSON.Feature<GeoJSON.Point>[] = [];
-
-  clues.forEach((clue, idx) => {
-    const cat = CATEGORY_MAP[clue.category];
-    const baseProps = {
-      id: clue.id,
-      title: clue.title,
-      subtitle: clue.subtitle || '',
-      category: clue.category,
-      categoryLabel: cat.shortLabel,
-      color: cat.color,
-      fillColor: cat.fillColor,
-      importance: clue.importance,
-      minZoom: clue.minZoom,
-      regionLabel: clue.regionLabel,
-      isSelected: clue.id === selectedClueId,
-      isPolygon: clue.geometry.type !== 'Point',
-    };
-
-    if (clue.geometry.type === 'Polygon' || clue.geometry.type === 'MultiPolygon') {
-      polygonFeatures.push({
-        type: 'Feature',
-        id: 50000 + idx,
-        properties: baseProps,
-        geometry: clue.geometry,
-      });
-    }
-
-    pinFeatures.push({
-      type: 'Feature',
-      id: 60000 + idx,
-      properties: baseProps,
-      geometry: {
-        type: 'Point',
-        coordinates: clue.focusPoint,
-      },
-    });
-  });
-
-  return {
-    polygons: {
-      type: 'FeatureCollection' as const,
-      features: polygonFeatures,
-    },
-    pins: {
-      type: 'FeatureCollection' as const,
-      features: pinFeatures,
-    },
-  };
-}
-
 function buildFallbackBaseStyle(): StyleSpecification {
   return {
     version: 8,
@@ -196,13 +138,18 @@ function buildFallbackBaseStyle(): StyleSpecification {
   };
 }
 
+export interface UnifiedStyleResult {
+  style: StyleSpecification;
+  baseSymbolLayerIds: string[];
+}
+
 export async function createUnifiedMapStyle(params: {
   worldCountries: WorldCountryEntry[];
   provincesGeoJsonUrl: string;
   kabupatensGeoJsonUrl: string;
   adminIndex: AdminIndex;
   svTileUrl?: string;
-}): Promise<StyleSpecification> {
+}): Promise<UnifiedStyleResult> {
   let baseStyle: StyleSpecification;
   try {
     const controller = new AbortController();
@@ -214,6 +161,11 @@ export async function createUnifiedMapStyle(params: {
   } catch {
     baseStyle = buildFallbackBaseStyle();
   }
+
+  // Capture all basemap symbol/label layers so Quiz Anti-Spoiler can hide them cleanly!
+  const baseSymbolLayerIds = baseStyle.layers
+    .filter((l) => l.type === 'symbol')
+    .map((l) => l.id);
 
   const fontStack = ['Noto Sans Regular'];
   const fontStackBold = ['Noto Sans Bold'];
@@ -278,11 +230,7 @@ export async function createUnifiedMapStyle(params: {
       type: 'geojson',
       data: buildAdminLabelGeoJson(params.adminIndex.kabupatens),
     },
-    [SOURCE_IDS.META_POLYGONS]: {
-      type: 'geojson',
-      data: emptyFc,
-    },
-    [SOURCE_IDS.META_PINS]: {
+    [SOURCE_IDS.SPOT_CHECK]: {
       type: 'geojson',
       data: emptyFc,
     },
@@ -292,8 +240,6 @@ export async function createUnifiedMapStyle(params: {
     },
   };
 
-  // NOTE: In MapLibre GL style spec, `['zoom']` MUST ONLY be the input of a top-level
-  // `interpolate`/`step` expression (never nested inside `['case', ...]`).
   const overlayLayers: StyleSpecification['layers'] = [
     // 2. Satellite Raster
     {
@@ -399,7 +345,7 @@ export async function createUnifiedMapStyle(params: {
         ],
       },
     },
-    // 5. Google Street View Coverage Overlay
+    // 5. Google Street View Coverage Overlay (Official-Only or All)
     {
       id: LAYER_IDS.SV_COVERAGE,
       type: 'raster',
@@ -411,7 +357,7 @@ export async function createUnifiedMapStyle(params: {
         'raster-saturation': 0.15,
       },
     },
-    // 6. Admin Level 1: Provinces (38 Provinsi)
+    // 6. Admin Level 1: Provinces (38 Provinsi) — hover highlighting preserved!
     {
       id: LAYER_IDS.PROVINCES_FILL,
       type: 'fill',
@@ -433,9 +379,9 @@ export async function createUnifiedMapStyle(params: {
         'fill-opacity': [
           'case',
           ['boolean', ['feature-state', 'quizCorrect'], false],
-          0.42,
+          0.44,
           ['boolean', ['feature-state', 'quizWrong'], false],
-          0.36,
+          0.38,
           ['boolean', ['feature-state', 'selected'], false],
           0.22,
           ['boolean', ['feature-state', 'hover'], false],
@@ -493,7 +439,7 @@ export async function createUnifiedMapStyle(params: {
         ],
       },
     },
-    // 7. Admin Level 2: Kabupatens & Kota (515 polygons)
+    // 7. Admin Level 2: Kabupatens & Kota (515 polygons) — default OFF, hover preserved when ON!
     {
       id: LAYER_IDS.KABUPATENS_FILL,
       type: 'fill',
@@ -575,38 +521,47 @@ export async function createUnifiedMapStyle(params: {
         ],
       },
     },
-    // 8. GeoMeta Regional Polygons
+    // 8. On-Demand Exact Real-Boundary Clue Distribution Highlight (active ONLY when a Clue is selected!)
     {
-      id: LAYER_IDS.META_POLY_FILL,
+      id: LAYER_IDS.CLUE_DIST_PROV_FILL,
       type: 'fill',
-      source: SOURCE_IDS.META_POLYGONS,
+      source: SOURCE_IDS.PROVINCES,
+      filter: ['in', ['get', 'id'], ['literal', []]],
       paint: {
-        'fill-color': ['get', 'fillColor'],
-        'fill-opacity': [
-          'case',
-          ['boolean', ['get', 'isSelected'], false],
-          0.38,
-          ['boolean', ['feature-state', 'hover'], false],
-          0.32,
-          0.2,
-        ],
+        'fill-color': '#10b981',
+        'fill-opacity': 0.28,
       },
     },
     {
-      id: LAYER_IDS.META_POLY_LINE,
+      id: LAYER_IDS.CLUE_DIST_PROV_LINE,
       type: 'line',
-      source: SOURCE_IDS.META_POLYGONS,
+      source: SOURCE_IDS.PROVINCES,
+      filter: ['in', ['get', 'id'], ['literal', []]],
       paint: {
-        'line-color': ['get', 'color'],
-        'line-width': [
-          'case',
-          ['boolean', ['get', 'isSelected'], false],
-          3.2,
-          ['boolean', ['feature-state', 'hover'], false],
-          2.6,
-          1.9,
-        ],
-        'line-opacity': 0.92,
+        'line-color': '#34d399',
+        'line-width': 2.5,
+        'line-opacity': 0.95,
+      },
+    },
+    {
+      id: LAYER_IDS.CLUE_DIST_KAB_FILL,
+      type: 'fill',
+      source: SOURCE_IDS.KABUPATENS,
+      filter: ['in', ['get', 'id'], ['literal', []]],
+      paint: {
+        'fill-color': '#10b981',
+        'fill-opacity': 0.36,
+      },
+    },
+    {
+      id: LAYER_IDS.CLUE_DIST_KAB_LINE,
+      type: 'line',
+      source: SOURCE_IDS.KABUPATENS,
+      filter: ['in', ['get', 'id'], ['literal', []]],
+      paint: {
+        'line-color': '#34d399',
+        'line-width': 2.6,
+        'line-opacity': 0.96,
       },
     },
     // 9. Hybrid Satellite Labels
@@ -659,82 +614,28 @@ export async function createUnifiedMapStyle(params: {
         'text-opacity': ['interpolate', ['linear'], ['zoom'], 7.2, 0.25, 7.8, 0.92],
       },
     },
-    // 11. GeoMeta Spot Pins & Polygon Anchors
+    // 11. Spot-Check Target Pin
     {
-      id: LAYER_IDS.META_PIN_HALO,
+      id: LAYER_IDS.SPOT_CHECK_HALO,
       type: 'circle',
-      source: SOURCE_IDS.META_PINS,
+      source: SOURCE_IDS.SPOT_CHECK,
       paint: {
-        'circle-radius': [
-          'case',
-          ['boolean', ['get', 'isSelected'], false],
-          18,
-          ['==', ['get', 'importance'], 'must-know'],
-          13,
-          10,
-        ],
-        'circle-color': ['get', 'color'],
-        'circle-opacity': [
-          'case',
-          ['boolean', ['get', 'isSelected'], false],
-          0.35,
-          ['boolean', ['feature-state', 'hover'], false],
-          0.3,
-          0.18,
-        ],
+        'circle-radius': 18,
+        'circle-color': '#f43f5e',
+        'circle-opacity': 0.28,
+        'circle-stroke-width': 2,
+        'circle-stroke-color': '#fb7185',
       },
     },
     {
-      id: LAYER_IDS.META_PIN_CIRCLE,
+      id: LAYER_IDS.SPOT_CHECK_PIN,
       type: 'circle',
-      source: SOURCE_IDS.META_PINS,
+      source: SOURCE_IDS.SPOT_CHECK,
       paint: {
-        'circle-radius': [
-          'interpolate',
-          ['linear'],
-          ['zoom'],
-          4.5,
-          [
-            'case',
-            ['boolean', ['get', 'isSelected'], false],
-            8.5,
-            ['boolean', ['feature-state', 'hover'], false],
-            7.5,
-            5.8,
-          ],
-          10,
-          [
-            'case',
-            ['boolean', ['get', 'isSelected'], false],
-            10,
-            ['boolean', ['feature-state', 'hover'], false],
-            9,
-            8,
-          ],
-        ],
-        'circle-color': ['get', 'color'],
-        'circle-stroke-width': ['case', ['boolean', ['get', 'isSelected'], false], 2.5, 1.8],
-        'circle-stroke-color': '#020617',
-      },
-    },
-    {
-      id: LAYER_IDS.META_PIN_LABEL,
-      type: 'symbol',
-      source: SOURCE_IDS.META_PINS,
-      minzoom: 7.4,
-      layout: {
-        'text-field': ['get', 'title'],
-        'text-font': fontStackBold,
-        'text-size': 11,
-        'text-offset': [0, 1.25],
-        'text-anchor': 'top',
-        'text-max-width': 12,
-        'text-optional': true,
-      },
-      paint: {
-        'text-color': '#f8fafc',
-        'text-halo-color': 'rgba(2, 6, 23, 0.94)',
-        'text-halo-width': 1.7,
+        'circle-radius': 6.5,
+        'circle-color': '#f43f5e',
+        'circle-stroke-width': 2.5,
+        'circle-stroke-color': '#ffffff',
       },
     },
     // 12. Quiz Feedback Layer (topmost)
@@ -765,8 +666,11 @@ export async function createUnifiedMapStyle(params: {
   ];
 
   return {
-    ...baseStyle,
-    sources,
-    layers: [...baseStyle.layers, ...overlayLayers],
+    style: {
+      ...baseStyle,
+      sources,
+      layers: [...baseStyle.layers, ...overlayLayers],
+    },
+    baseSymbolLayerIds,
   };
 }

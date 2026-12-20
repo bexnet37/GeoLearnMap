@@ -3,16 +3,17 @@ import {
   ArrowLeftRight,
   ExternalLink,
   GitCompareArrows,
+  Globe2,
   MapPin,
   Sparkles,
   X,
 } from 'lucide-react';
 import { CATEGORY_MAP } from '../../data/categories';
-import { INDONESIA_SVG_PATHS } from '../../data/countries/id/outlinePaths';
 import { useUiStore } from '../../store/useUiStore';
-import type { Clue, ClueGeometry } from '../../types/clue';
+import type { Clue } from '../../types/clue';
 import { CategoryBadge, ImportanceBadge } from '../common/CategoryBadge';
 import { ClueImageCard } from '../common/ClueVisualFallback';
+import { IndonesiaMiniMap } from '../common/IndonesiaMiniMap';
 
 interface CompareModalProps {
   clues: Clue[];
@@ -20,96 +21,31 @@ interface CompareModalProps {
 
 const COMPARE_PRESETS: Array<{ label: string; left: string; right: string }> = [
   {
-    label: 'Minangkabau vs. Toraja',
+    label: 'Architektur: Minangkabau vs. Toraja',
     left: 'id-minangkabau-roofs',
     right: 'id-toraja-tongkonan',
   },
   {
-    label: 'Beton- vs. Metall-Mast',
+    label: 'Masten: Beton- vs. Metall-Mast',
     left: 'id-pln-concrete-poles',
     right: 'id-pln-metal-striped-poles',
   },
   {
-    label: 'Kalimantan vs. Bugis Stelzen',
+    label: 'Stelzen: Kalimantan vs. Bugis',
     left: 'id-stilt-houses-kalimantan-sumatra',
     right: 'id-bugis-sulawesi-houses',
   },
   {
-    label: 'Sumba Savanne vs. Ölpalmen',
+    label: 'Bollards: Standard vs. Gelb-Schwarz',
+    left: 'id-standard-bollards',
+    right: 'id-sumatra-yellow-black-bollards',
+  },
+  {
+    label: 'Vegetation: Sumba Savanne vs. Ölpalmen',
     left: 'id-north-sumba-savanna',
     right: 'id-oil-palm-sumatra-kalimantan',
   },
 ];
-
-// Equirectangular projection tuned to Indonesia (94.5E..141.5E, 6.8N..11.5S)
-const SVG_W = 420;
-const SVG_H = 165;
-const MIN_LNG = 94.5;
-const MAX_LNG = 141.5;
-const MAX_LAT = 6.8;
-const MIN_LAT = -11.5;
-
-function project([lng, lat]: [number, number]): [number, number] {
-  const x = ((lng - MIN_LNG) / (MAX_LNG - MIN_LNG)) * SVG_W;
-  const y = ((MAX_LAT - lat) / (MAX_LAT - MIN_LAT)) * SVG_H;
-  return [Math.round(x * 10) / 10, Math.round(y * 10) / 10];
-}
-
-function geometryToSvgPath(geom: GeoJSON.Polygon | GeoJSON.MultiPolygon | ClueGeometry): string {
-  if (geom.type === 'Point') return '';
-  const polygons = geom.type === 'Polygon' ? [geom.coordinates] : geom.coordinates;
-  const parts: string[] = [];
-  for (const poly of polygons) {
-    for (const ring of poly) {
-      if (ring.length < 3) continue;
-      const step = ring.length > 60 ? 2 : 1;
-      let d = '';
-      for (let i = 0; i < ring.length; i += step) {
-        const [x, y] = project(ring[i] as [number, number]);
-        d += i === 0 ? `M${x},${y}` : `L${x},${y}`;
-      }
-      parts.push(`${d}Z`);
-    }
-  }
-  return parts.join(' ');
-}
-
-function MiniDistributionMap({ clue }: { clue: Clue }) {
-  const cat = CATEGORY_MAP[clue.category];
-  const cluePath = clue.geometry.type !== 'Point' ? geometryToSvgPath(clue.geometry) : '';
-  const [fx, fy] = project(clue.focusPoint);
-
-  return (
-    <div className="relative h-32 w-full overflow-hidden rounded-xl border border-white/10 bg-[#07101f]">
-      <svg viewBox={`0 0 ${SVG_W} ${SVG_H}`} className="h-full w-full">
-        {/* Subtle equator line */}
-        <line x1="0" y1="61" x2={SVG_W} y2="61" stroke="#1e293b" strokeWidth="0.7" strokeDasharray="3 3" />
-        {/* Exact Indonesian Archipelago Provinces (148 island rings) */}
-        <g fill="#1e293b" stroke="#475569" strokeWidth="0.55">
-          {INDONESIA_SVG_PATHS.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-        </g>
-        {/* Clue Polygon footprint */}
-        {cluePath && (
-          <path
-            d={cluePath}
-            fill={cat.fillColor}
-            fillOpacity="0.45"
-            stroke={cat.color}
-            strokeWidth="1.6"
-          />
-        )}
-        {/* Focus Point Halo + Marker */}
-        <circle cx={fx} cy={fy} r="10" fill={cat.color} opacity="0.25" />
-        <circle cx={fx} cy={fy} r="4.5" fill={cat.color} stroke="#ffffff" strokeWidth="1.5" />
-      </svg>
-      <div className="pointer-events-none absolute left-2 top-2 rounded-md border border-white/10 bg-slate-950/80 px-2 py-0.5 text-[10px] font-medium text-slate-200 backdrop-blur-sm">
-        Verbreitung: {clue.regionLabel}
-      </div>
-    </div>
-  );
-}
 
 export function CompareModal({ clues }: CompareModalProps) {
   const {
@@ -123,7 +59,30 @@ export function CompareModal({ clues }: CompareModalProps) {
   if (!compareModalOpen) return null;
 
   const clueA = clues.find((c) => c.id === compareSlots[0]) || clues[0];
-  const clueB = clues.find((c) => c.id === compareSlots[1]) || clues[1] || clues[0];
+  const clueB =
+    clues.find((c) => c.id === compareSlots[1]) ||
+    clues.find((c) => c.category === clueA.category && c.id !== clueA.id) ||
+    clues[1] ||
+    clues[0];
+
+  const sameCategoryAsA = clues.filter(
+    (c) => c.category === clueA.category && c.id !== clueA.id,
+  );
+  const otherCategoriesThanA = clues.filter((c) => c.category !== clueA.category);
+
+  const handleSelectSlotA = (newId: string) => {
+    setCompareSlot(0, newId);
+    const nextA = clues.find((c) => c.id === newId);
+    // Automatically pair Slot B with a tactical comparison partner from the SAME category!
+    if (nextA && clueB.category !== nextA.category) {
+      const sameCatPartner = clues.find(
+        (c) => c.category === nextA.category && c.id !== nextA.id,
+      );
+      if (sameCatPartner) {
+        setCompareSlot(1, sameCatPartner.id);
+      }
+    }
+  };
 
   const swapSlots = () => {
     setCompareSlot(0, clueB.id);
@@ -148,10 +107,10 @@ export function CompareModal({ clues }: CompareModalProps) {
             </div>
             <div>
               <h2 className="font-display text-base font-bold text-white">
-                Vergleichs-Modus (Side-by-Side)
+                Vergleichs-Modus (Kategorie-fokussiert)
               </h2>
               <p className="text-[11px] text-slate-400">
-                Lege zwei beliebige Clues, Dächer, Masten oder Regionen direkt nebeneinander.
+                Vergleiche zwei Clues derselben Kategorie (z. B. Dach vs. Dach, Mast vs. Mast) direkt nebeneinander.
               </p>
             </div>
           </div>
@@ -176,10 +135,10 @@ export function CompareModal({ clues }: CompareModalProps) {
           </div>
         </div>
 
-        {/* Quick Presets */}
+        {/* Same-Category Quick Presets */}
         <div className="flex flex-wrap items-center gap-1.5 border-b border-white/10 bg-slate-950/40 px-5 py-2 text-[11px]">
           <span className="mr-1 font-semibold uppercase tracking-wider text-slate-400">
-            Klassiker:
+            Duelle:
           </span>
           {COMPARE_PRESETS.map((p) => (
             <button
@@ -205,19 +164,49 @@ export function CompareModal({ clues }: CompareModalProps) {
             <div key={slot} className="space-y-3.5 p-5 text-xs">
               <div>
                 <label className="mb-1 block text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Clue {slot === 0 ? 'A' : 'B'} auswählen
+                  {slot === 0
+                    ? 'Clue A auswählen'
+                    : `Vergleichspartner B (${CATEGORY_MAP[clueA.category].shortLabel} bevorzugt)`}
                 </label>
-                <select
-                  value={clue.id}
-                  onChange={(e) => setCompareSlot(slot, e.target.value)}
-                  className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs font-medium text-white focus:border-cyan-400 focus:outline-none cursor-pointer"
-                >
-                  {clues.map((opt) => (
-                    <option key={opt.id} value={opt.id}>
-                      {opt.title} ({opt.regionLabel})
-                    </option>
-                  ))}
-                </select>
+
+                {slot === 0 ? (
+                  <select
+                    value={clue.id}
+                    onChange={(e) => handleSelectSlotA(e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs font-medium text-white focus:border-cyan-400 focus:outline-none cursor-pointer"
+                  >
+                    {clues.map((opt) => (
+                      <option key={opt.id} value={opt.id}>
+                        [{CATEGORY_MAP[opt.category].shortLabel}] {opt.title}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <select
+                    value={clue.id}
+                    onChange={(e) => setCompareSlot(1, e.target.value)}
+                    className="w-full rounded-xl border border-white/15 bg-slate-900 px-3 py-2 text-xs font-medium text-white focus:border-cyan-400 focus:outline-none cursor-pointer"
+                  >
+                    {sameCategoryAsA.length > 0 && (
+                      <optgroup
+                        label={`Gleiche Kategorie: ${CATEGORY_MAP[clueA.category].label} (Empfohlen)`}
+                      >
+                        {sameCategoryAsA.map((opt) => (
+                          <option key={opt.id} value={opt.id}>
+                            {opt.title} ({opt.regionLabel})
+                          </option>
+                        ))}
+                      </optgroup>
+                    )}
+                    <optgroup label="Weitere Kategorien">
+                      {otherCategoriesThanA.map((opt) => (
+                        <option key={opt.id} value={opt.id}>
+                          [{CATEGORY_MAP[opt.category].shortLabel}] {opt.title}
+                        </option>
+                      ))}
+                    </optgroup>
+                  </select>
+                )}
               </div>
 
               <div>
@@ -228,6 +217,11 @@ export function CompareModal({ clues }: CompareModalProps) {
                 <h3 className="mt-1.5 font-display text-base font-bold text-white">
                   {clue.title}
                 </h3>
+                {clue.technicalName && (
+                  <div className="mt-0.5 font-mono-tech text-[11px] text-cyan-300/90">
+                    {clue.technicalName}
+                  </div>
+                )}
                 <div className="mt-0.5 flex items-center gap-1 text-emerald-300">
                   <MapPin className="h-3 w-3" />
                   <span>{clue.regionLabel}</span>
@@ -250,8 +244,8 @@ export function CompareModal({ clues }: CompareModalProps) {
                 />
               )}
 
-              {/* Zero-WebGL-Context Tactical SVG Distribution Mini-Map */}
-              <MiniDistributionMap clue={clue} />
+              {/* Exact Real-Boundary Distribution Mini-Map */}
+              <IndonesiaMiniMap clue={clue} heightClass="h-32" />
 
               <p className="rounded-xl border border-white/8 bg-slate-900/55 p-3 leading-relaxed text-slate-200">
                 {clue.summary}
@@ -271,6 +265,16 @@ export function CompareModal({ clues }: CompareModalProps) {
                   ))}
                 </ul>
               </div>
+
+              {clue.globalContext && (
+                <div className="rounded-xl border border-white/10 bg-slate-900/60 p-2.5 text-slate-300">
+                  <div className="mb-0.5 flex items-center gap-1 text-[10px] font-semibold uppercase text-cyan-300">
+                    <Globe2 className="h-3 w-3" />
+                    Weltweite Abgrenzung
+                  </div>
+                  {clue.globalContext}
+                </div>
+              )}
 
               {clue.exceptions && (
                 <div className="rounded-xl border border-amber-400/20 bg-amber-500/5 p-2.5 text-amber-100/90">

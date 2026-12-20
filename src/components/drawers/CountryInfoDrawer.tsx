@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   Car,
   Compass,
+  Filter,
   Globe,
   Info,
   MapPin,
@@ -39,6 +40,8 @@ export function CountryInfoDrawer({ dataset }: CountryInfoDrawerProps) {
   const {
     selectAdmin,
     selectedAdminId,
+    selectedProvinceFilter,
+    setSelectedProvinceFilter,
     requestFlyTo,
     setShowProvinces,
     setShowKabupatens,
@@ -338,35 +341,64 @@ export function CountryInfoDrawer({ dataset }: CountryInfoDrawerProps) {
                 : filteredKabupatens
               ).map((item) => {
                 const isSelected = selectedAdminId === item.id;
+                const isProvFiltered =
+                  item.level === 1 && selectedProvinceFilter === item.id;
                 return (
-                  <button
+                  <div
                     key={item.id}
-                    type="button"
-                    onClick={() => {
-                      if (item.level === 1) {
-                        setShowProvinces(true);
-                      } else {
-                        setShowKabupatens(true);
-                      }
-                      selectAdmin(item.id, item.level);
-                      requestFlyTo({ bbox: item.bbox });
-                    }}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition cursor-pointer ${
-                      isSelected
+                    className={`flex items-center justify-between gap-1.5 rounded-xl border px-3 py-2 transition ${
+                      isSelected || isProvFiltered
                         ? 'border-emerald-400/50 bg-emerald-500/15 text-white'
                         : 'border-white/5 bg-slate-900/45 text-slate-200 hover:border-white/20 hover:bg-slate-900/80'
                     }`}
                   >
-                    <div className="min-w-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (item.level === 1) {
+                          setShowProvinces(true);
+                        } else {
+                          setShowKabupatens(true);
+                        }
+                        selectAdmin(item.id, item.level);
+                        requestFlyTo({ bbox: item.bbox });
+                      }}
+                      className="min-w-0 flex-1 text-left cursor-pointer"
+                    >
                       <div className="truncate font-medium">{item.name}</div>
                       <div className="truncate text-[10px] text-slate-400">
                         {item.level === 2
                           ? `${item.adminType} · ${item.provinceName}`
                           : item.islandGroup}
                       </div>
-                    </div>
-                    <Compass className="h-3.5 w-3.5 shrink-0 text-slate-500" />
-                  </button>
+                    </button>
+
+                    {item.level === 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const next = isProvFiltered ? null : item.id;
+                          setSelectedProvinceFilter(next);
+                          if (next) {
+                            setShowProvinces(true);
+                            selectAdmin(item.id, 1);
+                            requestFlyTo({ bbox: item.bbox });
+                          }
+                        }}
+                        className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1 text-[10px] font-medium transition cursor-pointer ${
+                          isProvFiltered
+                            ? 'border-sky-400 bg-sky-500/25 text-sky-200'
+                            : 'border-white/10 bg-white/5 text-slate-300 hover:border-sky-400/40 hover:text-white'
+                        }`}
+                        title="Nur Clues dieser Provinz auf der Karte anzeigen"
+                      >
+                        <Filter className="h-3 w-3" />
+                        <span>{isProvFiltered ? 'Aktiv' : 'Clues'}</span>
+                      </button>
+                    ) : (
+                      <Compass className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                    )}
+                  </div>
                 );
               })}
             </div>

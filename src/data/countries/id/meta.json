@@ -19,8 +19,8 @@
   "languages": ["Bahasa Indonesia", "Javanisch", "Sundanesisch", "Balinesisch", "Minangkabau", "Buginesisch"],
   "scripts": ["Lateinisch (Standard)", "Balinesische & Javanische Zierschrift auf Ortsschildern"],
   "bounds": [[94.8, -11.2], [141.1, 6.2]],
-  "defaultCenter": [117.5, -2.2],
-  "defaultZoom": 5.1,
+  "defaultCenter": [115.5, -3.3],
+  "defaultZoom": 4.8,
   "adminLevels": {
     "level1Singular": "Provinsi",
     "level1Plural": "Provinzen (Provinsi)",

@@ -51,6 +51,7 @@ async function main() {
     }
 
     const provinceIds = new Set(adminIndex.provinces.map((p) => p.id));
+    const kabupatenIds = new Set(adminIndex.kabupatens.map((k) => k.id));
     if (provinces.features.length !== adminIndex.provinces.length) {
       errors.push(`${dir}: provinces.geojson count (${provinces.features.length}) !== adminIndex (${adminIndex.provinces.length})`);
     }
@@ -64,6 +65,12 @@ async function main() {
         errors.push(`${dir}/clues.json duplicate or missing id: ${clue.id}`);
       }
       seenIds.add(clue.id);
+      if (!clue.shortLabel) {
+        errors.push(`Missing shortLabel on clue ${clue.id}`);
+      }
+      if (!['local', 'regional', 'national'].includes(clue.scope)) {
+        errors.push(`Invalid scope "${clue.scope}" on clue ${clue.id}`);
+      }
       if (!VALID_CATEGORIES.has(clue.category)) {
         errors.push(`Invalid category "${clue.category}" on clue ${clue.id}`);
       }
@@ -79,6 +86,11 @@ async function main() {
       for (const pid of clue.provinceIds || []) {
         if (!provinceIds.has(pid)) {
           errors.push(`Unknown provinceId "${pid}" referenced by clue ${clue.id}`);
+        }
+      }
+      for (const kid of clue.kabupatenIds || []) {
+        if (!kabupatenIds.has(kid)) {
+          errors.push(`Unknown kabupatenId "${kid}" referenced by clue ${clue.id}`);
         }
       }
     }
